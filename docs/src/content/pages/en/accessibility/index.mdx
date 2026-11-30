@@ -8,17 +8,36 @@ import { links } from '~i18n/links';
 
 # Accessibility in GC Design System
 
-## Our accessibility standards
+## GC Design System is fully compliant
 
-GC Design System meets or exceeds WCAG 2.1 AA, making it fully compliant with <gcds-link external href={links.en.tbsStandardsOnWebA11y}> Government of Canada accessibility standards</gcds-link>.
+GC Design System meets or exceeds Web Content Accessibility Guidelines (WCAG) 2.1 AA, making it fully compliant with <gcds-link external href={links.en.tbsStandardsOnWebA11y}> Government of Canada accessibility standards</gcds-link>.
 
-Public servants who use the components as intended are creating Government of Canada websites and applications in line with accessibility standards.
+## On this page
+<ul class="list-disc mb-300">
+  <li> Our accessibility checklist </li>
+  <li> How we test </li>
+  <li> Your accessibility checklist </li>
 
 ## Our accessibility checklist
 
-The entire GC Design System builds in accessibility from the start to meet accessibility standards. This includes this website, as well as design tokens and components.
+The entire GC Design System builds in accessibility from the start to meet accessibility standards. We build to align with WCAG principles and guidelines.
 
-### Navigation
+### Interaction
+
+<gcds-table
+  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines"}]'
+
+  data='[{"our_check":"Focus states","outcome":"Interactive elements, like buttons, links, and form fields, have clear and visible focus states to guide people who use keyboard navigation.","wcag_guidelines":"2.4 Navigable, 3.2 Predictable, 1.4 Distinguishable"},
+
+{"our_check":"Keyboard navigation","outcome":"Keyboards can be used to navigate the system by people who cannot use a mouse.","wcag_guidelines":"2.1 Keyboard accessible, 2.4 Navigable, 1.4 Distinguishable, 3.2 Predictable"},
+
+{"our_check":"Assistive technology compatibility","outcome":"People can navigate the system using different assistive technology, like screen readers, screen magnification, alternative navigation, and speech to text platforms.","wcag_guidelines":"4.1 Compatible, 1.1: Text alternatives, 1.3 Adaptable, 2.4 Navigable, 2.5 Input modalities, 3.1 Readable, 3.3 Input assistance"},
+
+{"our_check":"Responsive design","outcome":"The components are responsive so people have consistent experiences regardless of the device they use.","wcag_guidelines":"1.4 Distinguishable, 1.3 Adaptable, 2.5 Input modalities"}]'
+></gcds-table>
+
+<!-- Haven't updated below text yet -->
+
 
 <gcds-details details-title="Focus states">
   <gcds-text margin-bottom="0">Interactive elements, like buttons, links, and form fields, have clear and visible focus states to guide people who use keyboard navigation.</gcds-text>
