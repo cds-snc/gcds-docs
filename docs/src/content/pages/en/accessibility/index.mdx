@@ -17,6 +17,7 @@ GC Design System meets or exceeds Web Content Accessibility Guidelines (WCAG) 2.
   <li> Our accessibility checklist </li>
   <li> How we test </li>
   <li> Your accessibility checklist </li>
+</ul>
 
 ## Our accessibility checklist
 
@@ -36,74 +37,67 @@ The entire GC Design System builds in accessibility from the start to meet acces
 {"our_check":"Responsive design","outcome":"The components are responsive so people have consistent experiences regardless of the device they use.","wcag_guidelines":"1.4 Distinguishable, 1.3 Adaptable, 2.5 Input modalities"}]'
 ></gcds-table>
 
-<!-- Haven't updated below text yet -->
-
-
-<gcds-details details-title="Focus states">
-  <gcds-text margin-bottom="0">Interactive elements, like buttons, links, and form fields, have clear and visible focus states to guide people who use keyboard navigation.</gcds-text>
-</gcds-details>
-
-<gcds-details details-title="Keyboard navigation">
-  <gcds-text margin-bottom="0">Keyboards can be used to navigate the system by people who cannot use a mouse.</gcds-text>
-</gcds-details>
-
-<gcds-details details-title="Screen reader compatibility">
-  <gcds-text margin-bottom="0">Screen readers can be used to navigate the system by people using assistive technologies.</gcds-text>
-</gcds-details>
-
-<gcds-details details-title="Responsive design">
-  <gcds-text margin-bottom="0">The components are responsive so people have consistent experiences regardless of the device they use.</gcds-text>
-</gcds-details>
-
 ### Visuals
 
-<gcds-details details-title="Colour contrast">
-  <gcds-text margin-bottom="0">Text and interface elements meet or exceed the required colour contrast ratios to maintain readability for people with low vision or colour blindness.</gcds-text>
-</gcds-details>
+<gcds-table
+  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines"}]'
 
-<gcds-details details-title="Non-colour indicators">
-  <gcds-text margin-bottom="0">In addition to colour, visual cues like shapes, icons, or bold text, are used to indicate important information for people with colour blindness.</gcds-text>
-</gcds-details>
+  data='[{"our_check":"Colour contrast","outcome":"Text and interface elements meet or exceed the required colour contrast ratios to maintain readability for people with low vision or colour blindness.","wcag_guidelines":"1.4 Distinguishable"},
 
-<gcds-details details-title="Screen magnifier compatibility">
-  <gcds-text margin-bottom="0">Screen magnifiers can be used by people with low vision to zoom in on content without losing functionality.</gcds-text>
-</gcds-details>
+{"our_check":"Non-colour indicators","outcome":"In addition to colour, visual cues like shapes, icons, or bold text, are used to indicate important information for people with colour blindness.","wcag_guidelines":"1.4 Distinguishable, 2.4 Navigable"},
 
-<gcds-details details-title="Browsers and assistive plugins compatibility.">
-  <gcds-text margin-bottom="0">Accessibility formatting like Accessible Rich Internet Applications (ARIA) roles and landmarks is preserved and works in different environments.</gcds-text>
-</gcds-details>
+{"our_check":"Screen magnifier compatibility","outcome":"Screen magnifiers can be used by people with low vision to zoom in on content without losing functionality.","wcag_guidelines":"1.4 Distinguishable, 2.4 Navigable, 2.5 Input modalities"},
 
-<gcds-details details-title="Alt text">
-  <gcds-text margin-bottom="0">Images and non-text content include appropriate alt text to provide a description for people relying on screen readers.</gcds-text>
-</gcds-details>
+{"our_check":"Browser and assistive plugins compatibility","outcome":"Accessibility formatting like Accessible Rich Internet Applications (ARIA) roles and landmarks is preserved and works in different environments.","wcag_guidelines":"4.1 Compatible"}]'
 
-<gcds-details details-title="ARIA roles and attributes">
-  <gcds-text margin-bottom="0">Accessible Rich Internet Applications (ARIA) roles and attributes are used so interactive elements, like menus, buttons, and forms, can be identified and operated by assistive technologies.</gcds-text>
-</gcds-details>
+{"our_check":"Alt text","outcome":"Images and non-text content include appropriate alt text to provide a description for people relying on screen readers.","wcag_guidelines":"1.1 Text alternatives"},
+
+{"our_check":"ARIA roles and attributes","outcome":"Accessible Rich Internet Applications (ARIA) roles and attributes are used so interactive elements, like menus, buttons, and forms, can be identified and operated by assistive technologies.","wcag_guidelines":"4.1 Compatible, 1.3 Adaptable, 2.4 Navigable, 2.5 Input modalities, 3.2 Predictable"},
+></gcds-table>
 
 ### Clarity
 
-<gcds-details details-title="Clear form fields">
-  <gcds-text margin-bottom="0">Form fields follow guidance to have accessible labels, clear instructions, and are compatible with assistive technologies.</gcds-text>
-</gcds-details>
+<gcds-table
+  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines"}]'
 
-<gcds-details details-title="Clear and specific error messages">
-  <gcds-text margin-bottom="0">Clear and actionable guidance appears when there are errors in forms or interactions so people know how to fix the error.</gcds-text>
-</gcds-details>
+  data='[{"our_check":"Form fields","outcome":"Form fields follow guidance to have accessible labels, clear instructions, and are compatible with assistive technologies.","wcag_guidelines":"1.3 Adaptable, 1.4 Distinguishable, 2.4 Navigable, 2.5 Input modalities, 3.2 Predictable, 3.3 Input assistance, 4.1 Compatible"},
+
+{"our_check":"Error messages","outcome":"Clear and actionable guidance appears when there are errors in forms or interactions so people know how to fix the error.","wcag_guidelines":"3.3 Input assistance, 4.1 Compatible"},
+></gcds-table>
+
 
 ## How we test for accessibility
 
-<gcds-details details-title="Automated accessibility testing">
- <gcds-text margin-bottom="0">Before components are released, we leverage automated tools that scan tokens, components, and website for accessibility issues. This early-stage testing allows us to resolve common issues before deeper testing begins.</gcds-text>
-</gcds-details>
+The entire GC Design System builds in accessibility from the start to meet accessibility standards. This includes this website, design tokens and components.
 
-<gcds-details details-title="Manual testing for accessibility needs">
-  <gcds-text margin-bottom="0">We conduct testing with people who have accessibility needs, including individuals with various disabilities. This ensures our system is functional and usable in a range of scenarios that automated testing cannot fully capture.</gcds-text>
-</gcds-details>
+### Automated testing
 
-<gcds-details details-title="Research and best practices">
-  <gcds-text margin-bottom="0">We're always looking at new accessibility rules and best practices from different industries. We add new findings and suggestions to our design system guidance.</gcds-text>
-</gcds-details>
+<ul class="list-disc mb-300">
+  <li> Use automated tools that scan tokens, components, and website for accessibility issues. </li>
+</ul>
+
+### Manual testing 
+
+<ul class="list-disc mb-300">
+ <li> Conduct testing and interviews with people who have accessibility needs. </li>
+ <li> Receive accessibility audit by the IT Accessibility Office (ITAO). </li>
+</ul>
+
+### Research and best practices
+
+<ul class="list-disc mb-300">
+  <li> Review new accessibility rules and best practices and add findings to our guidance. </li>
+</ul>
+
+## Your accessibility checklist
+
+Have confidence in the accessibility of your digital product by following these steps:
+
+<ol>
+  <li>Use GC Design System web components.</li>
+  <li>Follow the accessibility guidance on our component pages.</li>
+  <li>Test your digital product in your context to make sure it’s clear and works for people using assistive technology.</li>
+</ol>
 
 <gcds-card
   card-title="Testing tools"
@@ -113,8 +107,9 @@ The entire GC Design System builds in accessibility from the start to meet acces
   class="mt-600"
 ></gcds-card>
 
-## Contact us
+## Help us improve
 
-If you have any questions or encounter any accessibility barriers while using GC Design System, <gcds-link href={links.en.contact}>contact us</gcds-link>.
+If you have questions, feedback, or encounter accessibility barriers while using the GC Design System, get in touch.
 
-We're committed to addressing any issues promptly to ensure an inclusive experience for all.
+<!-- TODO: Add 2 secondary buttons: Contact and Report an issue on Github  -->
+
