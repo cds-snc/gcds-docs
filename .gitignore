@@ -6,7 +6,6 @@ node_modules/
 .DS_Store
 
 # Ignore output folder
-public/
 _site/
 
 # Output folder for page templates
