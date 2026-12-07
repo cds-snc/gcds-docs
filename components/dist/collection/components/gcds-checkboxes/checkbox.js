@@ -1,3 +1,9 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 import { h } from "@stencil/core";
 /* Check if passed object matches required CheckboxObject type
  * @param obj - object to check

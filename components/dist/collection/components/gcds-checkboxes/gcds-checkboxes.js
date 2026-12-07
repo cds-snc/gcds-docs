@@ -1,3 +1,9 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 import { Fragment, Host, h, } from "@stencil/core";
 import { assignLanguage, emitEvent, logError, handleErrors, isValid, handleValidationResult, validateRadioCheckboxGroup, } from "../../utils/utils";
 import { defaultValidator, getValidator, requiredValidator, } from "../../validators";

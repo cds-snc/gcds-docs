@@ -1,7 +1,28 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 import { Host, Fragment, h, } from "@stencil/core";
+import createDOMPurify from "dompurify";
 import { assignLanguage, observerConfig } from "../../utils/utils";
 import I18N from "./i18n/i18n";
 import backup from "./backup/backup.min";
+const SUPPORTED_LANGS = ['en', 'fr'];
+const MENU_ALLOWED_TAGS = new Set(['UL', 'LI', 'A', 'SPAN']);
+const MENU_ALLOWED_ATTRS = new Set([
+    'aria-controls',
+    'aria-expanded',
+    'aria-haspopup',
+    'aria-orientation',
+    'class',
+    'data-keep-expanded',
+    'href',
+    'id',
+    'role',
+    'tabindex',
+]);
 /**
  * The theme and topic menu is a navigation to the top tasks of Government of Canada websites.
  */
@@ -25,6 +46,36 @@ export class GcdsTopicMenu {
          * Queue of nav items for keyboard navigation
          */
         this.navItems = [];
+    }
+    getValidatedLang() {
+        return SUPPORTED_LANGS.includes(this.lang)
+            ? this.lang
+            : 'en';
+    }
+    sanitizeMenuMarkup(markup) {
+        if (!this.sanitizer && typeof window !== 'undefined') {
+            this.sanitizer = createDOMPurify(window);
+        }
+        if (!this.sanitizer) {
+            return '';
+        }
+        const sanitized = this.sanitizer.sanitize(markup);
+        const template = document.createElement('template');
+        template.innerHTML = sanitized;
+        template.content.querySelectorAll('*').forEach(element => {
+            var _a;
+            if (!MENU_ALLOWED_TAGS.has(element.tagName)) {
+                const textNode = document.createTextNode(element.textContent || '');
+                (_a = element.parentNode) === null || _a === void 0 ? void 0 : _a.replaceChild(textNode, element);
+                return;
+            }
+            [...element.attributes].forEach(attribute => {
+                if (!MENU_ALLOWED_ATTRS.has(attribute.name)) {
+                    element.removeAttribute(attribute.name);
+                }
+            });
+        });
+        return template.innerHTML;
     }
     /**
      * Keyboard controls of theme and topic menu
@@ -245,7 +296,7 @@ export class GcdsTopicMenu {
     updateLang() {
         const observer = new MutationObserver(mutations => {
             if (mutations[0].oldValue != this.el.lang) {
-                this.lang = this.el.lang;
+                this.lang = assignLanguage(this.el);
             }
         });
         observer.observe(this.el, observerConfig);
@@ -253,13 +304,18 @@ export class GcdsTopicMenu {
     async componentWillLoad() {
         // Define lang attribute
         this.lang = assignLanguage(this.el);
+        const validatedLang = this.getValidatedLang();
         this.updateLang();
         try {
-            const response = await fetch(`https://www.canada.ca/content/dam/canada/sitemenu/sitemenu-v2-${this.lang}.html`);
-            this.listItems = await response.text();
+            const response = await fetch(`https://www.canada.ca/content/dam/canada/sitemenu/sitemenu-v2-${validatedLang}.html`);
+            if (response.ok === false) {
+                this.listItems = this.sanitizeMenuMarkup(backup[validatedLang]);
+                return;
+            }
+            this.listItems = this.sanitizeMenuMarkup(await response.text());
         }
         catch (error) {
-            this.listItems = backup[this.lang];
+            this.listItems = this.sanitizeMenuMarkup(backup[validatedLang]);
         }
     }
     async componentDidLoad() {
@@ -330,8 +386,9 @@ export class GcdsTopicMenu {
         }
     }
     render() {
-        const { home, lang } = this;
-        return (h(Host, { key: 'f57f3ad6fed21288c1dee157293a55838ed3f621' }, h("nav", { key: 'dca2b15071085e65059b7d885ca95187207c314a', class: "gcds-topic-menu", "aria-labelledby": "gcds-topic-menu__heading" }, h("gcds-sr-only", { key: 'aeec862fe3f79f7b6c6d6b6fc666081af9d13073', id: "gcds-topic-menu__heading", tag: "h2" }, I18N[lang].menuLabelFull), h("p", { key: '2e22bbe8d65a2ee5a4a61f31eaef95baea0ccee3', id: "gcds-topic-menu-desc", hidden: true }, I18N[lang].buttonLabel), h("button", { key: '293680fd663e42f65ae2844acebc1b68290b1c56', "aria-haspopup": "true", "aria-expanded": this.open.toString(), "aria-describedby": 'gcds-topic-menu-desc', onClick: async () => await this.toggleNav(), ref: element => (this.menuButton = element), class: home && 'gcds-topic-menu--home' }, this.lang == 'en' ? (h(Fragment, null, h("gcds-sr-only", { tag: "span" }, I18N[lang].menuLabelHidden), I18N[lang].menuToggle)) : (h(Fragment, null, I18N[lang].menuToggle, h("gcds-sr-only", { tag: "span" }, I18N[lang].menuLabelHidden))), h("gcds-icon", { key: '107b59d320ba4123c51474c45440a825bd433847', name: "chevron-down", "margin-left": "100", size: "text-small" })), h("ul", { key: '2fc64b82ca3ad4a57f10467d5532471d6000f858', role: "menu", "aria-orientation": "vertical", "data-top-menu": true, innerHTML: this.listItems, ref: element => (this.themeList = element) }))));
+        const { home } = this;
+        const lang = this.getValidatedLang();
+        return (h(Host, { key: '51b6f521e5441572a3fc1408b3dae8b94d64620d' }, h("nav", { key: '2ddb9d7d4a2996c03c6f2eb40c70d429f28418e6', class: "gcds-topic-menu", "aria-labelledby": "gcds-topic-menu__heading" }, h("gcds-sr-only", { key: '24f0afb472e401274406718971e38469334502ad', id: "gcds-topic-menu__heading", tag: "h2" }, I18N[lang].menuLabelFull), h("p", { key: '1eacd021c9af1811778aae5fb0daee642d41f66b', id: "gcds-topic-menu-desc", hidden: true }, I18N[lang].buttonLabel), h("button", { key: '347d3d5e3ef4e7e32ebed1664935ca987e75dc5c', "aria-haspopup": "true", "aria-expanded": this.open.toString(), "aria-describedby": 'gcds-topic-menu-desc', onClick: async () => await this.toggleNav(), ref: element => (this.menuButton = element), class: home && 'gcds-topic-menu--home' }, lang == 'en' ? (h(Fragment, null, h("gcds-sr-only", { tag: "span" }, I18N[lang].menuLabelHidden), I18N[lang].menuToggle)) : (h(Fragment, null, I18N[lang].menuToggle, h("gcds-sr-only", { tag: "span" }, I18N[lang].menuLabelHidden))), h("gcds-icon", { key: 'd48a6c3c343c0181d201a43c1f0f85eef4eb54df', name: "chevron-down", "margin-left": "100", size: "text-small" })), h("ul", { key: '439e5a20f6471973ec9e88a71fcab6d0fafb0705', role: "menu", "aria-orientation": "vertical", "data-top-menu": true, innerHTML: this.listItems, ref: element => (this.themeList = element) }))));
     }
     static get is() { return "gcds-topic-menu"; }
     static get encapsulation() { return "shadow"; }

@@ -79,6 +79,7 @@ export declare class GcdsCard {
     gcdsClick: EventEmitter<string>;
     updateLang(): void;
     private validateRequiredProps;
+    private handleDescriptionClick;
     /**
      * Whether the consumer supplied their own title or description through a slot.
      * Captured once, before any mirror node is added, so that the mirrors this

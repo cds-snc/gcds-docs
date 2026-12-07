@@ -1,6 +1,12 @@
-import { p as promiseResolve, H, b as bootstrapLazy } from './index-Bsv67kBu.js';
-export { s as setNonce } from './index-Bsv67kBu.js';
-import { g as globalScripts } from './app-globals-DQuL1Twl.js';
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
+import { p as promiseResolve, H, b as bootstrapLazy } from './index-UHXL9oqs.js';
+export { s as setNonce } from './index-UHXL9oqs.js';
+import { g as globalScripts } from './app-globals-CT4x3bfn.js';
 
 /*
  Stencil Client Patch Browser v4.43.4 | MIT Licensed | https://stenciljs.com

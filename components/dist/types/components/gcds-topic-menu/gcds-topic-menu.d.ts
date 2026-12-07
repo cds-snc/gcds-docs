@@ -6,6 +6,7 @@ export declare class GcdsTopicMenu {
     private listItems;
     private themeList?;
     private menuButton?;
+    private sanitizer?;
     /**
      * Props
      */
@@ -32,6 +33,8 @@ export declare class GcdsTopicMenu {
      * Current size based on window size
      */
     navSize: 'desktop' | 'mobile';
+    private getValidatedLang;
+    private sanitizeMenuMarkup;
     /**
      * Keyboard controls of theme and topic menu
      */

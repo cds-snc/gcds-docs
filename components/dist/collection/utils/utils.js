@@ -1,3 +1,9 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 import { validationErrors } from "./i18n/validation-errors";
 export function format(label) {
     return label ? ` ${label}` : 'Fallback Button Label';

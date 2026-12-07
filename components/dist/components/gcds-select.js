@@ -1,1 +1,7 @@
-import{G as o,d as p}from"./p-pffvoY2x.js";const s=o,f=p;export{s as GcdsSelect,f as defineCustomElement}
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
+import{G as o,d as s}from"./p-B2K5io1s.js";const p=o,r=s;export{p as GcdsSelect,r as defineCustomElement}

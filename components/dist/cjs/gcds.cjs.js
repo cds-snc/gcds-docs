@@ -1,7 +1,13 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 'use strict';
 
-var index = require('./index-BsuxX3YX.js');
-var appGlobals = require('./app-globals-V2Kpy_OQ.js');
+var index = require('./index-BeaVWZ4K.js');
+var appGlobals = require('./app-globals-Cg-jMclG.js');
 
 var _documentCurrentScript = typeof document !== 'undefined' ? document.currentScript : null;
 /*

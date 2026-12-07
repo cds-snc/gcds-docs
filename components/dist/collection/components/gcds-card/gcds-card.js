@@ -1,3 +1,9 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 import { Host, h, } from "@stencil/core";
 import { assignLanguage, observerConfig, logError } from "../../utils/utils";
 import i18n from "./i18n/i18n";
@@ -19,6 +25,35 @@ export class GcdsCard {
          * Contains a list of properties that have an error associated with them
          */
         this.errors = [];
+        /*
+         * The description sits above the card link's overlay so nested content,
+         * such as an abbr tooltip, stays reachable. Pass a click on its text to the
+         * card link so the whole card stays clickable, unless the click landed on
+         * something interactive, a modifier key is held or the user was selecting
+         * text. The original click stops here, so listeners get one click event.
+         */
+        this.handleDescriptionClick = (e) => {
+            var _a, _b, _c, _d;
+            for (const node of e.composedPath()) {
+                if (node === e.currentTarget)
+                    break;
+                if (node instanceof HTMLElement &&
+                    node.matches('a, button, input, select, textarea, label, summary, [role="button"], [tabindex]:not([tabindex="-1"]), [contenteditable]')) {
+                    return;
+                }
+            }
+            if (e.defaultPrevented ||
+                e.ctrlKey ||
+                e.metaKey ||
+                e.shiftKey ||
+                e.altKey ||
+                ((_a = window.getSelection()) === null || _a === void 0 ? void 0 : _a.toString())) {
+                return;
+            }
+            e.stopPropagation();
+            (_d = (_c = (_b = this.el.shadowRoot
+                .querySelector('gcds-link')) === null || _b === void 0 ? void 0 : _b.shadowRoot) === null || _c === void 0 ? void 0 : _c.querySelector('a')) === null || _d === void 0 ? void 0 : _d.click();
+        };
         /**
          * Whether the consumer supplied their own title or description through a slot.
          * Captured once, before any mirror node is added, so that the mirrors this
@@ -169,10 +204,14 @@ export class GcdsCard {
     }
     get renderDescription() {
         if (this.hasSlottedDescription) {
-            return (h("div", { class: "gcds-card__description" }, h("slot", null)));
+            return (
+            // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+            h("div", { class: "gcds-card__description", onClick: this.handleDescriptionClick }, h("slot", null)));
         }
         else if (this.description) {
-            return (h("div", { class: "gcds-card__description" }, h("gcds-text", { "margin-bottom": "0" }, h("slot", null, this.description))));
+            return (
+            // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+            h("div", { class: "gcds-card__description", onClick: this.handleDescriptionClick }, h("gcds-text", { "margin-bottom": "0" }, h("slot", null, this.description))));
         }
         else {
             return null;
@@ -186,7 +225,7 @@ export class GcdsCard {
             taggedAttr['aria-describedby'] = 'gcds-badge';
         }
         if (this.validateRequiredProps()) {
-            return (h(Host, { key: 'f3c393ab31a6e837066e86752a550b421d1a832f' }, h("div", { key: 'af6b6bcf27020ca76234d0952ab590c3cb757aa6', class: "gcds-card" }, badge && !errors.includes('badge') && (h("gcds-text", { key: '0579c1b43388a52db59023fe0185283917d4a42e', id: "gcds-badge", class: "gcds-badge", "text-role": "light", "margin-bottom": "0", size: "small" }, h("strong", { key: '50e83131805a091372d307eb09025978c4d18ac8' }, h("gcds-sr-only", { key: 'f768a327fece65782141499d981ec587710a3346', tag: "span" }, i18n[lang].tagged), badge))), imgSrc && (h("img", { key: '03937e6671769a5a25cb7181dd2acbafa6d1e2ff', src: imgSrc, alt: imgAlt ? imgAlt : '', class: "gcds-card__image" })), Element ? (h(Element, Object.assign({ class: "gcds-card__title" }, taggedAttr), h("gcds-link", { href: href }, h("slot", { name: "title" }, cardTitle)))) : (h("gcds-link", Object.assign({ href: href, class: "gcds-card__title", rel: rel, target: target }, taggedAttr), h("slot", { name: "title" }, cardTitle))), renderDescription)));
+            return (h(Host, { key: '8108eac1bab63fcc8b135940abe851e9d164b9f2' }, h("div", { key: '24483ce9dff1505c54fcd8b8d9ae2dc085cbfa3a', class: "gcds-card" }, badge && !errors.includes('badge') && (h("gcds-text", { key: '3f9a5348b4162a5689afc14d9c6a8664274b74f7', id: "gcds-badge", class: "gcds-badge", "text-role": "light", "margin-bottom": "0", size: "small" }, h("strong", { key: 'bdc1245580ba859ef42b5de635dfc7f3511a4a36' }, h("gcds-sr-only", { key: 'a9f94f818a87e01f8656b51d6bcffa4fa691aba9', tag: "span" }, i18n[lang].tagged), badge))), imgSrc && (h("img", { key: '2f24035fb5f17ea720c54742bcce061ac29ce5e7', src: imgSrc, alt: imgAlt ? imgAlt : '', class: "gcds-card__image" })), Element ? (h(Element, Object.assign({ class: "gcds-card__title" }, taggedAttr), h("gcds-link", { href: href }, h("slot", { name: "title" }, cardTitle)))) : (h("gcds-link", Object.assign({ href: href, class: "gcds-card__title", rel: rel, target: target }, taggedAttr), h("slot", { name: "title" }, cardTitle))), renderDescription)));
         }
     }
     static get is() { return "gcds-card"; }

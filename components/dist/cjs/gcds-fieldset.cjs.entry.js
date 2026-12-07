@@ -1,7 +1,13 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 'use strict';
 
-var index = require('./index-BsuxX3YX.js');
-var utils = require('./utils-Dr9zAUnO.js');
+var index = require('./index-BeaVWZ4K.js');
+var utils = require('./utils-BgH7Nnsz.js');
 
 const I18N = {
   en: {

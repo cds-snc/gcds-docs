@@ -1,5 +1,11 @@
-import { r as registerInstance, h, a as Host, g as getElement } from './index-Bsv67kBu.js';
-import { i as inheritAttributes } from './utils-QyNoo6LI.js';
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
+import { r as registerInstance, h, a as Host, g as getElement } from './index-UHXL9oqs.js';
+import { i as inheritAttributes } from './utils-BwP3FmT-.js';
 
 const I18N = {
   en: {

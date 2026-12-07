@@ -1,3 +1,9 @@
+/*!
+ * @gcds-core/components v1.7.1 (2026-11-16)
+ * https://design-system.canada.ca/
+ * (c) Canadian Digital Service - Service numérique canadien
+ * @license MIT
+ */
 import { Host, h, } from "@stencil/core";
 import { assignLanguage, observerConfig } from "../../utils/utils";
 import { handleKeyDownNav, getNavItems } from "../../utils/menus/utils";
@@ -21,7 +27,7 @@ export class GcdsTopNav {
     }
     async focusInListener(e) {
         if (this.el.contains(e.target) && !this.navSize) {
-            const mediaQuery = window.matchMedia('screen and (min-width: 64em)');
+            const mediaQuery = window.matchMedia('screen and (min-width: 48em)');
             const nav = this.el;
             const mobileTrigger = this.mobile;
             if (mediaQuery.matches) {
