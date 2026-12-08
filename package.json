@@ -43,7 +43,7 @@
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
     "@gcds-core/components": "^1.7.1",
     "@gcds-core/css-shortcuts": "^1.2.0",
-    "@gcds-core/tokens": "^1.6.0",
+    "@gcds-core/tokens": "^1.7.0",
     "@quasibit/eleventy-plugin-sitemap": "^2.1.4",
     "axe-core": "^4.10.2",
     "chroma-js": "^2.4.2",

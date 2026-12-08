@@ -23,7 +23,7 @@
     "@cdssnc/sanitize-pii": "^2.2.0",
     "@gcds-core/components-react": "^1.7.1",
     "@gcds-core/css-shortcuts": "^1.2.0",
-    "@gcds-core/tokens": "^1.6.0",
+    "@gcds-core/tokens": "^1.7.0",
     "@gcds-extensions/code-display": "^1.0.3",
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
