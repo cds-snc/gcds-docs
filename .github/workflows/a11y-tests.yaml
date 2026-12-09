@@ -10,14 +10,8 @@ on:
   pull_request:
     types: [opened, reopened, synchronize]
     paths:
-      - package.json
-      - package-lock.json
-      - .eleventy.js
-      - src/**
-      - utils/**
+      - docs/**
       - .github/workflows/a11y-tests.yaml
-      - cypress/**
-      - scripts/templates.js
 
 jobs:
   a11y-test:
@@ -33,10 +27,8 @@ jobs:
         test:
           - name: English site
             spec: cypress/e2e/a11y-en.cy.js
-            url: 'http://localhost:8080/en'
           - name: French site
             spec: cypress/e2e/a11y-fr.cy.js
-            url: 'http://localhost:8080/fr'
 
     steps:
       - name: Git Checkout
@@ -45,14 +37,15 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
         with:
-          node-version: '22'
+          node-version-file: docs/.nvmrc
+          check-latest: true
 
       - name: Cypress run
-        uses: cypress-io/github-action@f790eee7a50d9505912f50c2095510be7de06aa7 # v6.10.9
+        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
         with:
-          build: npm run build:eleventy
-          start: npm run watch:eleventy
-          wait-on: ${{ matrix.test.url }}
-          # wait for 2 minutes for the server to respond
+          working-directory: ./docs
+          build: npm run build
+          start: npm run preview
+          wait-on: "http://localhost:4321/sitemap-index.xml"
           wait-on-timeout: 240
           spec: ${{ matrix.test.spec }}

@@ -186,17 +186,31 @@ export const routes = {
             en: "vue",
             fr: "vue",
           },
+          cli: {
+            en: "cli",
+            fr: "cli",
+          },
         }
       },
     },
   },
   styles: {
-    en: "styles",
-    fr: "styles",
+    en: "foundations",
+    fr: "fondamentaux",
     children: {
       "design-tokens": {
         en: "design-tokens",
         fr: "unites-de-style",
+        children: {
+          "token-naming": {
+            en: "token-naming",
+            fr: "noms-des-unites-de-style",
+          },
+          "using-tokens": {
+            en: "using-tokens",
+            fr: "utiliser-les-unites-de-style",
+          },
+        },
       },
       colour: {
         en: "colour",

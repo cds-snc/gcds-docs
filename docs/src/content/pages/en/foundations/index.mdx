@@ -1,0 +1,68 @@
+---
+layout: '../../../../layouts/BaseLayout.astro'
+pageTitle: Foundations
+description: Design tokens make up the foundations of GC Design System.
+dateModified: '2024-08-20T07:40:51-07:00'
+---
+
+import { HelpUs } from '~components';
+import { links } from '~i18n/links';
+import previewColour from '~assets/img/en/foundations/preview/preview-colour.svg';
+import previewDesignTokens from '~assets/img/en/foundations/preview/preview-design-tokens.svg';
+import previewSpacing from '~assets/img/en/foundations/preview/preview-spacing.svg';
+import previewTypography from '~assets/img/en/foundations/preview/preview-typography.svg';
+
+# Foundations
+
+GC Design System foundations are the design guidelines we use to build all the things you can use, like our components, templates, and CSS Shortcuts.
+
+## Browse foundation topics
+
+<div class="my-600">
+  <gcds-grid tag="ul" columns="1fr" columns-tablet="1fr 1fr">
+    <gcds-card
+      card-title="Design tokens"
+      href={links.en.designTokens}
+      card-title-tag="h3"
+      img-src={previewDesignTokens.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>The smallest building blocks of the design system.</gcds-text>
+    </gcds-card>
+    <gcds-card
+      card-title="Colour"
+      href={links.en.colour}
+      card-title-tag="h3"
+      img-src={previewColour.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>Colour palette and semantic colours.</gcds-text>
+    </gcds-card>
+    <gcds-card
+      card-title="Spacing"
+      href={links.en.spacing}
+      card-title-tag="h3"
+      img-src={previewSpacing.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>Spacing system used to position elements.</gcds-text>
+    </gcds-card>
+    <gcds-card
+      card-title="Typography"
+      href={links.en.typography}
+      card-title-tag="h3"
+      img-src={previewTypography.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>
+        Font families, size, and weight for headings and text.
+      </gcds-text>
+    </gcds-card>
+  </gcds-grid>
+</div>
+
+<HelpUs />

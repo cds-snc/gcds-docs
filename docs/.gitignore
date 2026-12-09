@@ -2,6 +2,9 @@ dist/
 node_modules/
 .idea
 
+# Output folder
+public/assets/gcds
+
 # Astro cache
 .astro/
 

@@ -1,0 +1,146 @@
+---
+layout: '~layouts/BaseLayout.astro'
+pageTitle: Unités de style typographiques
+description: Les unités de style typographiques comprennent le style, la disposition et l'apparence des lettres, chiffres et symboles.
+dateModified: "2025-12-03T09:46:06-05:00"
+---
+
+import { HelpUs, TokenTable } from '~components';
+import { links } from '~i18n/links';
+
+import fontFamilies from '~assets/img/fr/foundations/font-families.svg';
+
+export const valueHeaders = {
+  'font-preview': 'Aperçu',
+  'token-name': "Nom de l'unité de style",
+  'font-value': 'Valeur',
+};
+
+export const previews = {
+  'font-h1': 'Titre 1',
+  'font-h2': 'Titre 2',
+  'font-h3': 'Titre 3',
+  'font-h4': 'Titre 4',
+  'font-h5': 'Titre 5',
+  'font-h6': 'Titre 6',
+  'font-text': 'Texte',
+  'font-textSmall': 'Petit texte',
+  'fontFamilies-heading': 'Titre',
+  'fontFamilies-body': 'Texte',
+  'fontFamilies-monospace': 'Espacement fixe',
+  'fontFamilies-icons': 'icons',
+  'fontWeights-light': 'Maigre',
+  'fontWeights-regular': 'Régulier',
+  'fontWeights-medium': 'Moyen',
+  'fontWeights-semibold': 'Semi-gras',
+  'fontWeights-bold': 'Gras',
+};
+
+# Typographie
+
+La typographie concerne le style, la disposition et l’apparence des lettres, des chiffres et des symboles.
+
+## Sur cette page
+
+- [Système typographique](#systeme-typographique)
+- [Utiliser la typographie](#utiliser-la-typographie)
+- [Référence des unités de style typographiques](#reference-des-unites-de-style-typographiques)
+
+## Système typographique
+
+Système de design GC utilise la police `Lato` pour les titres et `Noto Sans` pour le corps du texte. Ces polices font partie de l’identité visuelle du gouvernement du Canada. `Noto Sans Mono` est disponible pour les exemples de code. Différentes combinaisons de tailles de police, d’épaisseurs de police et d’interlignes créent une hiérarchie typographique cohérente.
+
+<img
+  class="mb-300 px-600 py-400 bg-light-purple"
+  src={fontFamilies.src}
+  alt="Les trois familles de police utilisées dans Système de design GC: Lato, Noto Sans, et Noto Sans Mono."
+/>
+
+La typographie de Système de design GC suit un rythme vertical régulier, qui aligne le texte sur des lignes horizontales également espacées selon un motif répétitif. Cet espacement vertical régulier facilite le survol, la lecture et la compréhension du contenu. Les valeurs d’espacement vertical sont calculées à partir d’une taille de base de `1,25 rem` (`20 px`).
+
+Le système typographique est représenté par des <gcds-link href={`${links.fr.designTokens}#unites-de-style-globales`}>unités de style globales</gcds-link>.
+
+<gcds-link class="d-block mb-300" href="#reference-des-unites-de-style-typographiques">Parcourir les unités de style typographiques</gcds-link>
+
+<hr/>
+
+## Utiliser la typographie
+
+### Structurez le contenu avec des titres
+
+- Tous les titres et sous-titres doivent utiliser une balise de titre (`<h1>` à `<h6>`).
+- Commencez le contenu principal par un titre `H1`. Utilisez un seul `H1` par page.
+- Suivez l’ordre numérique des niveaux de titre. `H3` suit `H2`, `H2` suit `H1`, et ainsi de suite.
+- Évitez de sauter des niveaux dans la hiérarchie des titres.
+- Faites correspondre la taille de police H1 à une hauteur de ligne `H1`, la taille de police `H2` à une hauteur de ligne `H2`, et ainsi de suite.
+- Faites en sorte que chaque titre soit unique et indique clairement le sujet du contenu qui suit.
+
+### Choisissez la famille de polices selon le contenu
+
+- Utilisez la famille de police Lato uniquement pour les titres.
+- Utilisez la famille de police Noto Sans pour la plupart des contenus.
+- Utilisez la famille de police Noto Sans Mono pour présenter des exemples de code.
+
+### Facilitez la lecture
+
+- Pour assurer une longueur de ligne confortable et accessible, limitez les lignes de texte à 65 caractères.
+- Utilisez l’unité de mesure CSS `65ch (--gcds-text-character-limit)` ou une valeur inférieure pour définir la largeur maximale de vos paragraphes.
+
+### Utiliser les épaisseurs de police de façon accessible
+
+- Limitez-vous à deux ou trois épaisseurs de police dans un même espace pour préserver le contraste.
+- Utilisez les épaisseurs de police pour mettre des mots en évidence dans un tableau, au début d’un paragraphe ou dans de longs blocs de texte, lorsque les titres et les autres éléments de style disponibles ne suffisent pas.
+- Lorsque vous mettez du texte en évidence, tenez compte de l’accessibilité, car de nombreuses technologies d’assistance ne tiennent pas compte de l’épaisseur de police.
+
+### Limiter le gras et l’italique
+
+- Utilisez le gras avec modération, car il peut compliquer le traitement de l’information pour les personnes qui lisent à l’écran.
+- Utilisez l’italique lorsque vous faites référence à une loi canadienne, comme la _Loi canadienne sur l’accessibilité_.
+- Limitez l’utilisation de l’italique à de courts passages. Les longs passages en italique peuvent compliquer le traitement de l’information pour les personnes qui lisent à l’écran.
+
+### Choisissez comment appliquer la typographie
+
+Utilisez les raccourcis CSS lorsque vous devez ajuster la typographie ou la présentation de votre propre contenu.
+
+Des raccourcis CSS sont disponibles pour des propriétés comme la famille de polices, la taille de police, le style de police, l’épaisseur de police, la hauteur de ligne et l’alignement du texte.
+
+Si aucun raccourci CSS ne répond à vos besoins, utilisez une unité de style typographique globale dans vos propres styles CSS.
+
+### Appliquez la typographie
+
+Découvrez comment utiliser les raccourcis CSS ou les unités de style pour appliquer les décisions de Système de design GC dans vos maquettes et votre code.
+
+<div class="d-flex flex-wrap gap-200 mb-600">
+  <gcds-button button-role="secondary" type="link" href={links.fr.shortcuts}>Utiliser les raccourcis CSS</gcds-button>
+  <gcds-button button-role="secondary" type="link" href={links.fr.usingTokens}>Utiliser les unités de style</gcds-button>
+</div>
+
+<hr/>
+
+## Référence des unités de style typographiques
+
+### Police des titres
+
+Les unités de style des titres définissent la typographie des titres et des sous-titres. Elles regroupent la famille de polices, l’épaisseur de police, la taille et la hauteur de ligne dans une seule définition typographique.
+
+<TokenTable token="font" subTokens="h1 h2 h3 h4 h5 h6" type="typography" headers={valueHeaders} previews={previews} />
+
+### Police du texte
+
+Les unités de style du texte définissent la typographie du corps du texte et des autres contenus qui ne sont pas des titres. Elles regroupent la famille de polices, l’épaisseur de police, la taille et la hauteur de ligne dans une seule définition typographique.
+
+<TokenTable token="font" subTokens="text textSmall" type="typography" headers={valueHeaders} previews={previews} />
+
+### Familles de police
+
+Les unités de style des familles de polices définissent les polices utilisées dans Système de design GC. Elles comprennent des polices de remplacement à utiliser lorsque la police principale n’est pas disponible.
+
+<TokenTable token="fontFamilies" type="fontFamilies" headers={valueHeaders} previews={previews} />
+
+### Épaisseurs de police
+
+Les unités de style d’épaisseur de police définissent l’épaisseur des caractères, du normal au gras.
+
+<TokenTable token="fontWeights" type="fontWeights" headers={valueHeaders} previews={previews} />
+
+<HelpUs />

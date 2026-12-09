@@ -1,0 +1,73 @@
+---
+layout: '../../../../layouts/BaseLayout.astro'
+pageTitle: Fondamentaux
+description: Les unités de style sont à la base de Système de design GC.
+dateModified: '2024-08-20T07:40:51-07:00'
+---
+
+import { HelpUs } from '~components';
+import { links } from '~i18n/links';
+import previewColour from '~assets/img/fr/foundations/preview/preview-colour.svg';
+import previewDesignTokens from '~assets/img/fr/foundations/preview/preview-design-tokens.svg';
+import previewSpacing from '~assets/img/fr/foundations/preview/preview-spacing.svg';
+import previewTypography from '~assets/img/fr/foundations/preview/preview-typography.svg';
+
+# Fondamentaux
+
+Les fondamentaux de Système de design GC sont les lignes directrices que nous suivons pour concevoir toutes nos ressources, notamment les composants, les modèles de page et les raccourcis CSS.
+
+## Explorer les fondamentaux
+
+<div class="my-600">
+  <gcds-grid tag="ul" columns="1fr" columns-tablet="1fr 1fr">
+    <gcds-card
+      card-title="Unités de style"
+      href={links.fr.designTokens}
+      card-title-tag="h3"
+      img-src={previewDesignTokens.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>
+        Les plus petites unités de base du système de design.
+      </gcds-text>
+    </gcds-card>
+    <gcds-card
+      card-title="Couleur"
+      href={links.fr.colour}
+      card-title-tag="h3"
+      img-src={previewColour.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>Palette de couleurs et couleurs sémantiques.</gcds-text>
+    </gcds-card>
+    <gcds-card
+      card-title="Espacement"
+      href={links.fr.spacing}
+      card-title-tag="h3"
+      img-src={previewSpacing.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>
+        Système d’espacement utilisé pour positionner les éléments.
+      </gcds-text>
+    </gcds-card>
+    <gcds-card
+      card-title="Typographie"
+      href={links.fr.typography}
+      card-title-tag="h3"
+      img-src={previewTypography.src}
+      img-alt=""
+      role="listitem"
+    >
+      <gcds-text>
+        Familles de polices, tailles et épaisseurs utilisées pour les titres et
+        le texte.
+      </gcds-text>
+    </gcds-card>
+  </gcds-grid>
+</div>
+
+<HelpUs />

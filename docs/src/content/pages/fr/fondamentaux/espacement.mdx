@@ -1,0 +1,81 @@
+---
+layout: '~layouts/BaseLayout.astro'
+pageTitle: Unités de style d'espacement
+description: Les unités de style d'espacement aident à disposer les éléments à l'écran et dans les composants.
+dateModified: '2025-02-10T08:16:31-05:00'
+---
+
+import { HelpUs, TokenTable } from '~components';
+import { links } from '~i18n/links';
+
+import usingSpacing from '~assets/img/fr/foundations/using-spacing.svg';
+
+export const headers = {
+  'spacing-preview': 'Aperçu',
+  'token-name': "Nom de l'unité de style",
+  'px': 'Pixel',
+  'value': 'Rem',
+};
+
+# Espacement
+
+L’espacement aide à positionner les éléments à l’écran et dans les composants.
+
+## Sur cette page
+
+- [Système d’espacement](#systeme-despacement)
+- [Utiliser l’espacement](#utiliser-lespacement)
+- [Référence des unités de style d’espacement](#reference-des-unites-de-style-despacement)
+
+## Système d’espacement
+
+Système de design GC utilise un système d’espacement cohérent basé sur le rythme vertical et une taille de base.
+
+Le rythme vertical consiste à aligner le texte sur des lignes horizontales espacées de manière égale, selon un motif répétitif. Cet espacement vertical régulier facilite le survol, la lecture et la compréhension du contenu.
+
+Les valeurs d’espacement sont définies en rem. Elles sont toutes calculées à partir d’une taille de base de `1,25 rem` (`20 px`).
+
+Le système d’espacement est représenté par des <gcds-link href={`${links.fr.designTokens}#unites-de-style-globales`}>unités de style globales</gcds-link>.
+
+<gcds-link class="d-block mb-600" href="#reference-des-unites-de-style-despacement">Parcourir les unités de style d’espacement</gcds-link>
+
+<hr />
+
+## Utiliser l’espacement
+
+### Espacez selon les relations entre les éléments
+
+- Utilisez de petites valeurs d’espacement pour regrouper les éléments de contenu liés.
+- Utilisez de grandes valeurs d’espacement pour séparer les groupes d’éléments.
+- Dans la mesure du possible, alignez les objets à la verticale et à l’horizontale.
+
+<img
+  class="px-600 py-400 bg-light-purple"
+  src={usingSpacing.src}
+  alt="Schéma montrant un plus petit espacement (--gcds-spacing-300) entre un titre et son paragraphe, et un plus grand espacement (--gcds-spacing-600) entre un paragraphe et le titre de la section suivante."
+/>
+
+### Choisissez comment appliquer l’espacement
+
+Limitez-vous aux valeurs de l’échelle d’espacement de Système de design GC pour maintenir la cohérence.
+
+- Utilisez le <gcds-link href={links.fr.grid}>composant grille</gcds-link> pour organiser les éléments et contrôler l’espacement entre eux. Ses attributs `gap` acceptent des valeurs de `150` à `800`, qui correspondent aux unités de style d’espacement de Système de design GC.
+- Utilisez les raccourcis CSS pour appliquer des marges et des espacements intérieurs. Les raccourcis CSS utilisent les unités de style d’espacement de Système de design GC.
+- Si aucun raccourci CSS ne répond à vos besoins, utilisez une unité de style globale d’espacement dans vos propres styles CSS.
+
+### Appliquez l’espacement
+
+Découvrez comment utiliser les raccourcis CSS ou les unités de style pour appliquer les décisions de Système de design GC dans vos maquettes et votre code.
+
+<div class="d-flex flex-wrap gap-200 mb-600">
+  <gcds-button button-role="secondary" type="link" href={links.fr.shortcuts}>Utiliser les raccourcis CSS</gcds-button>
+  <gcds-button button-role="secondary" type="link" href={links.fr.usingTokens}>Utiliser les unités de style</gcds-button>
+</div>
+
+<hr />
+
+## Référence des unités de style d’espacement
+
+<TokenTable token="spacing" type="dimension" headers={headers} />
+
+<HelpUs />
