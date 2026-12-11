@@ -1,6 +1,7 @@
 import { getParametersByName } from '@aws-lambda-powertools/parameters/ssm';
 import express from 'express';
 import { encode } from 'html-entities';
+import { sanitizePii } from '@cdssnc/sanitize-pii';
 import { getRedirectPath, redirectUser } from './utils.js';
 import { sendEmail } from './notify.js';
 import { createTicket } from './freshdesk.js';
@@ -140,6 +141,10 @@ app.post('/submission', async (req, res) => {
     return;
   }
 
+  // Redact PII from the free-text message before it's logged or sent anywhere.
+  // Name and email are kept so we can reply.
+  message = message ? sanitizePii(message) : '';
+
   let parameters;
   if (process.env['NODE_ENV'] === 'development') {
     console.log(`[DEBUG] Running in development mode, using mock parameters`);
@@ -211,7 +216,7 @@ app.post('/submission', async (req, res) => {
     console.warn('[WARN] Request from another site (log only)');
   }
 
-  message = message ? encode(message) : '';
+  message = encode(message);
 
   // Send to freshdesk, if it fails, send to notify
   const freshdeskResponse = await createTicket(
