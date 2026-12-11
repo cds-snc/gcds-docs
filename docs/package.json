@@ -20,7 +20,6 @@
     "@astrojs/mdx": "^8.1.1",
     "@astrojs/react": "^7.1.1",
     "@astrojs/sitemap": "^3.7.4",
-    "@cdssnc/sanitize-pii": "^2.2.0",
     "@gcds-core/components-react": "^1.7.1",
     "@gcds-core/css-shortcuts": "^1.2.0",
     "@gcds-core/tokens": "^1.7.0",
