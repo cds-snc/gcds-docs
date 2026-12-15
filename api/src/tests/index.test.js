@@ -19,6 +19,8 @@ await jest.unstable_mockModule('@aws-lambda-powertools/parameters/ssm', () => ({
   getParametersByName,
 }));
 
+const { createTicket } = await import('../freshdesk.js');
+
 const request = (await import('supertest')).default;
 
 const setConfig = (overrides = {}) =>
@@ -103,6 +105,24 @@ describe('POST /submission', () => {
     const res = await post().send(validContact);
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ ok: true, redirect: '/en/contact/thanks' });
+  });
+
+  it('should redact PII from the message but keep the name and email', async () => {
+    createTicket.mockClear();
+    const res = await post().send({
+      ...validContact,
+      message: 'Call me at (613) 555-1234, SIN 046 454 286',
+    });
+    expect(res.status).toBe(200);
+    expect(createTicket).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        name: validContact.name,
+        email: validContact.email,
+        message: 'Call me at [Redacted: phone_number], SIN [Redacted: sin]',
+      }),
+      'en',
+    );
   });
 
   it('should redirect browsers to the thank you page', async () => {
