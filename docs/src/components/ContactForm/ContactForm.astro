@@ -55,7 +55,6 @@ const successUrl = locale === 'fr' ? '/fr/contactez/merci' : '/en/contact/thanks
 </form>
 
 <script>
-  import { sanitizePii } from '@cdssnc/sanitize-pii';
   import { isGcEmail } from './validation.js';
 
   type Messages = {
@@ -74,21 +73,6 @@ const successUrl = locale === 'fr' ? '/fr/contactez/merci' : '/en/contact/thanks
     const successUrl = form.dataset.successUrl || '/';
     const status = form.querySelector<HTMLElement>('.contact-form-status');
     let submitting = false;
-
-    // Remove PII from textareas before submission
-    form.addEventListener(
-      'submit',
-      function () {
-        form.querySelectorAll<HTMLElement & { value: string }>('gcds-textarea').forEach(textarea => {
-          try {
-            textarea.value = sanitizePii(textarea.value);
-          } catch (error) {
-            console.error('Error sanitizing textarea:', error);
-          }
-        });
-      },
-      { capture: true },
-    );
 
     // Check the email is a GC address as part of GCDS's own validation, so the
     // error shows on the field and in the error summary like any other.
