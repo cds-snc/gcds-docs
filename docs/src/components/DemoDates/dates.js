@@ -210,4 +210,5 @@ export const demoDates = [
       endtime: '15:00',
       lang: 'fr',
       link: 'https://events.teams.microsoft.com/event/e76d12fb-9cd1-46a8-a75d-97b5a10b3e12@9ed55846-8a81-4246-acd8-b1a01abfc0d1?',
+    }
 ];
