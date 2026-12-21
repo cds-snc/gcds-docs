@@ -6,25 +6,19 @@ description: Si vous voulez faire vos propres tests, voici quelques outils et pr
 
 import { links } from '~i18n/links';
 
-# Outils de tests d'accessibilité
+# Outils de tests d’accessibilité
 
-## Tests modernes pour des composants modernes
+## Des tests modernes pour des composants modernes
 
-Les outils et pratiques de test plus anciens peuvent ne pas fonctionner correctement avec les composants modernes. Voici comment vous assurer que votre produit numérique est accessible :
+Comme les composants de Système de design GC font appel à l’encapsulation, les outils et les pratiques de test plus anciens pourraient ne pas fonctionner correctement. 
 
-1. Utilisez nos composants Web modernes que <gcds-link href={links.fr.accessibility}>nous avons testés</gcds-link>.
-2. Suivez les conseils en matière d'accessibilité sur nos <gcds-link href={links.fr.components}>pages de composants</gcds-link>.
-3. Testez votre produit numérique dans votre contexte pour vous assurer qu'il est clair et qu'il fonctionne pour les personnes utilisant des technologies d'assistance.
+Si vous souhaitez effectuer vos propres tests, voici quelques exemples d’outils et de processus compatibles avec les composants Web modernes.
 
-## Outils de test
+_Ces outils ne sont ni fournis ni approuvés par le gouvernement du Canada. Consultez notre <gcds-link href={links.fr.termsOfUse}>Avis</gcds-link> lorsque vous interagissez avec des sites Web qui ne relèvent pas du gouvernement du Canada._
 
-Si vous voulez faire vos propres tests, voici quelques outils et processus que vous pouvez utiliser pour obtenir une meilleure couverture pour votre site Web ou votre application.
+### Outils automatisés
 
-Ces outils ne sont pas fournis ni approuvés par le gouvernement du Canada. Référencez nos <gcds-link href={links.fr.termsOfUse}>Conditions d'utilisation</gcds-link> lorsque vous consultez des sites Web qui n'appartiennent pas au gouvernement du Canada.
-
-### Tests automatisés
-
-Utilisez des outils automatisés pour détecter les problèmes d'accessibilité courants.
+Utilisez des outils automatisés pour détecter les problèmes d’accessibilité courants.
 
 <gcds-details details-title="Outils gratuits">
   
@@ -52,7 +46,7 @@ Utilisez des outils automatisés pour détecter les problèmes d'accessibilité 
     </gcds-link>
   </li>
   <li>
-    <p class="mb-0"><gcds-link external href="https://www.npmjs.com/package/axe-core"><span lang="en"> Axe-core</span></gcds-link> seul ou avec des cadres d'automatisation de navigateurs comme:</p>
+    <p class="mb-0"><gcds-link external href="https://www.npmjs.com/package/axe-core"><span lang="en">Deque Axe-core</span></gcds-link> seul ou avec&nbsp;:</p>
     <ul class="ps-400 mb-300">
       <li>
         <gcds-link external href="https://playwright.dev/docs/accessibility-testing">
@@ -84,67 +78,70 @@ Utilisez des outils automatisés pour détecter les problèmes d'accessibilité 
 
 </gcds-details>
 
-### Arborescence d'accessibilité
+### Arbre d’accessibilité
 
-Utilisez l'arborescence d'accessibilité pour le débogage des problèmes d'accessibilité Web. Elle affiche une version simplifiée des points d'arrêt DOM que les lecteurs d'écran et les technologies d'assistance utilisent pour interpréter le contenu.
+Utilisez l’arbre d’accessibilité pour déboguer des problèmes d’accessibilité Web. Il présente une version simplifiée du DOM que les lecteurs d’écran et les technologies d’assistance utilisent pour interpréter le contenu.
 
-Voici comment accéder à l'aborescence d'accessibilité dans différents navigateurs :
+Voici comment accéder à l’arbre d’accessibilité dans différents navigateurs&nbsp;:
 
-<gcds-details details-title="Arborescence d'accessibilité Chrome">
+<gcds-details details-title="Arbre d’accessibilité Chrome">
 
-1. Ouvrez les **outils de développement** en appuyant sur ctrl+maj+i sur PC ou cmd+option+i sur Mac.
-2. Sélectionnez l'onglet **éléments**.
-3. Sélectionnez le panneau **Accessibilité**.
-    - Si vous ne le voyez pas, sélectionnez (») puis **Accessibilité**.
+1. Ouvrez les **outils de développement** en appuyant sur Ctrl+Maj+I sur PC ou Cmd+Option+I sur Mac.
+2. Sélectionnez l’onglet **Éléments**.
+3. Sélectionnez l’onglet **Accessibilité**.
+    - Si vous ne le voyez pas, sélectionnez **Plus d’onglets** (») puis **Accessibilité**.
 
 </gcds-details>
 
-<gcds-details details-title="Arborescence d'accessibilité Firefox">
+<gcds-details details-title="Arbre d’accessibilité Firefox">
 
-1. Ouvrez les **outils de développement** en appuyant sur ctrl+maj+i sur PC ou cmd+option+i sur Mac.
-2. Sélectionnez l'onglet **Inspecteur**.
+1. Ouvrez les **outils de développement** en appuyant sur Ctrl+Maj+I sur PC ou Cmd+Option+I sur Mac.
+2. Sélectionnez l’onglet **Inspecteur**.
 3. Sélectionnez un élément dans la **structure HTML**.
-4. Sélectionnez l'onglet **Accessibilité** dans la barre horizontale.
-    - Si vous ne voyez pas l'onglet Accessibilité, sélectionnez le menu à **trois points** (…) dans la barre des outils de développement, puis **Paramètres**.
-    - Sous la rubrique Outils de développement par défaut, activez l'onglet **Accessibilité**.
+4. Sélectionnez l’onglet **Accessibilité**.
+    - Si vous ne le voyez pas, sélectionnez le menu à **trois points** (…) dans la barre des outils de développement, puis **Paramètres**.
+    - Sous la rubrique **Outils de développement par défaut**, activez l’onglet **Accessibilité**.
 
 </gcds-details>
 
-<gcds-details details-title="Arborescence d'accessibilité Edge (Menus en anglais seulement)">
+<gcds-details details-title="Arbre d’accessibilité Edge">
 
-1. Ouvrez les **outils de développement** en appuyant sur ctrl+maj+i sur PC ou cmd+option+i sur Mac.
-2. Sélectionnez l'onglet **Elements**.
-3. Sélectionnez le panneau **Accessibility**.
-
-</gcds-details>
-
-<gcds-details details-title="Aborescence d'accessibilité Safari">
-
-1. Activez le menu **développeur**.
-    - Dans la barre de menu MacOS, sélectionnez **Safari**, puis **Paramètres**, puis **Avancés**.
-    - Cochez la case **Afficher** les fonctionnalités de développement Web.
-2. Ouvrez **l'inspecteur Web** en appuyant sur option+cmd+i.
-3. Sélectionnez l'onglet **Éléments**.
-4. Sélectionnez un élément, puis accédez à la section **Noeud** dans le menu de droite et faites défiler jusqu'au bas pour trouver la section **Accessibilité**.
+1. Ouvrez les **outils de développement** en appuyant sur Ctrl+Maj+I sur PC ou Cmd+Option+I sur Mac.
+2. Sélectionnez l’onglet **Éléments**.
+3. Sélectionnez l’onglet **Accessibilité**.
 
 </gcds-details>
 
-### Évaluations et tests d'utilisabilité
+<gcds-details details-title="Arbre d’accessibilité Safari">
 
-Il est important d'effectuer des tests auprès de personnes handicapées pour s'assurer que votre produit numérique est accessible. Vous pouvez le faire en utilisant un service gouvernemental pour évaluer votre produit, en recrutant vous-même des personnes handicapées pour la recherche ou en utilisant des services payants qui le feront pour vous.
+1. Activez le menu **Développement**.
+    - Sélectionnez **Safari** dans le menu supérieur, puis **Paramètres**, et ensuite **Avancés**.
+    - Cochez la case **Afficher les fonctionnalités de développement Web**. Le menu **Développement** est maintenant activé.
+2. Ouvrez l’**inspecteur Web** en appuyant sur Cmd+Option+I.
+3. Sélectionnez l’onglet **Éléments**.
+4. Sélectionnez un élément, puis accédez à la section **Noeud** dans le menu de droite et faites défiler jusqu’au bas pour trouver la section **Accessibilité**.
+
+</gcds-details>
+
+### Évaluations et tests d’utilisabilité
+
+Il est important d'effectuer des tests auprès de personnes handicapées pour s'assurer que votre produit numérique est accessible. Vous pouvez le faire en recourant à un service gouvernemental pour évaluer votre produit, en recrutant vous-même des personnes handicapées pour la recherche, ou en utilisant des services payants qui le feront pour vous.
 
 <gcds-details details-title="Services du gouvernement du Canada">
 
-- <gcds-link external href="https://a11y.canada.ca/fr/">Boîte à outils de l'accessibilité numérique</gcds-link>
+- <gcds-link external href="https://a11y.canada.ca/fr/">Boîte à outils de l’accessibilité numérique</gcds-link>
+- Vérifications par le <gcds-link external href="https://bati-itao.github.io/index-fr.html/">Bureau d’accessibilité des TI</gcds-link> (pour EDSC)
 
 </gcds-details>
 
 <gcds-details details-title="Services payants">
 
-- Tests d'utilisabilité auprès de personnes utilisant des technologies d'assistance.
+- Services qui effectuent des tests d’utilisabilité auprès de personnes utilisant des technologies d’assistance.
 
 </gcds-details>
 
-## Contactez-nous
+## Aidez-nous à nous améliorer
 
-Si vous avez des questions ou rencontrez des obstacles lors de tests d'accessibilité supplémentaires visant Système de design GC, <gcds-link href={links.fr.contact}>contactez-nous</gcds-link>.
+Si vous avez des questions ou des commentaires, ou si vous rencontrez des obstacles à l’accessibilité en utilisant Système de design GC, ‌contactez-nous.
+
+<gcds-button type="link" button-role="secondary" href={links.fr.contact}>Contactez-nous</gcds-button> <gcds-button type="link" button-role="secondary" href={links.fr.githubCompsIssues}>Signaler un problème sur GitHub</gcds-button>
