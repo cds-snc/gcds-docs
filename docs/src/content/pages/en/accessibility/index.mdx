@@ -13,11 +13,9 @@ import { links } from '~i18n/links';
 GC Design System meets or exceeds Web Content Accessibility Guidelines (WCAG) 2.1 AA, making it fully compliant with <gcds-link external href={links.en.tbsStandardsOnWebA11y}> Government of Canada accessibility standards</gcds-link>.
 
 ## On this page
-<ul class="list-disc mb-300">
-  <li> Our accessibility checklist </li>
-  <li> How we test </li>
-  <li> Your accessibility checklist </li>
-</ul>
+- [Our accessibility checklist](#our-accessibility-checklist)
+- [How we test for accessibility](#how-we-test-for-accessibility)
+- [Your accessibility checklist](#your-accessibility-checklist)
 
 ## Our accessibility checklist
 
@@ -29,7 +27,7 @@ The entire GC Design System builds in accessibility from the start to meet acces
   columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines", "slotted": true}]'
   data='[{"our_check":"Focus states","outcome":"Interactive elements, like buttons, links, and form fields, have clear and visible focus states to guide people who use keyboard navigation.","wcag_guidelines":"2.4 Navigable, 3.2 Predictable, 1.4 Distinguishable"},
 {"our_check":"Keyboard navigation","outcome":"Keyboards can be used to navigate the system by people who cannot use a mouse.","wcag_guidelines":"2.1 Keyboard accessible, 2.4 Navigable, 1.4 Distinguishable, 3.2 Predictable"},
-{"our_check":"Assistive technology compatibility","outcome":"People can navigate the system using different assistive technology, like screen readers, screen magnification, alternative navigation, and speech to text platforms.","wcag_guidelines":"4.1 Compatible, 1.1: Text alternatives, 1.3 Adaptable, 2.4 Navigable, 2.5 Input modalities, 3.1 Readable, 3.3 Input assistance"},
+{"our_check":"Assistive technology compatibility","outcome":"People can navigate the system using different assistive technology, like screen readers, screen magnification, alternative navigation, and speech to text platforms.","wcag_guidelines":"4.1 Compatible, 1.1 Text alternatives, 1.3 Adaptable, 2.4 Navigable, 2.5 Input modalities, 3.1 Readable, 3.3 Input assistance"},
 {"our_check":"Responsive design","outcome":"The components are responsive so people have consistent experiences regardless of the device they use.","wcag_guidelines":"1.4 Distinguishable, 1.3 Adaptable, 2.5 Input modalities"}]'
 >
   <ul slot="cell-0-wcag_guidelines">
@@ -45,7 +43,7 @@ The entire GC Design System builds in accessibility from the start to meet acces
   </ul>
   <ul slot="cell-2-wcag_guidelines">
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
-    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Text alternatives</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1 Text alternatives</gcds-tag>
     <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Input modalities</gcds-tag>
@@ -86,7 +84,7 @@ The entire GC Design System builds in accessibility from the start to meet acces
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
   </ul>
   <ul slot="cell-4-wcag_guidelines">
-    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Text alternatives</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1 Text alternatives</gcds-tag>
   </ul>
   <ul slot="cell-5-wcag_guidelines">
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
@@ -109,7 +107,6 @@ The entire GC Design System builds in accessibility from the start to meet acces
     <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguishable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Input modalities</gcds-tag>
-    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Text alternatives</gcds-tag>
     <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.2 Predictable</gcds-tag>
     <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.3 Input assistance</gcds-tag>
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
@@ -127,32 +124,24 @@ The entire GC Design System builds in accessibility from the start to meet acces
 
 ### Automated testing
 
-<ul class="list-disc mb-300">
-  <li> Use automated tools that scan tokens, components, and website for accessibility issues. </li>
-</ul>
+- Use automated tools that scan tokens, components, and website for accessibility issues.
 
 ### Manual testing 
 
-<ul class="list-disc mb-300">
-  <li> Conduct testing and interviews with people who have accessibility needs. </li>
-  <li> Receive accessibility audit by the IT Accessibility Office (ITAO). </li>
-</ul>
+- Conduct testing and interviews with people who have accessibility needs.
+- Receive accessibility audit by the IT Accessibility Office (ITAO).
 
 ### Research and best practices
 
-<ul class="list-disc mb-300">
-  <li> Review new accessibility rules and best practices and add findings to our guidance. </li>
-</ul>
+- Review new accessibility rules and best practices and add findings to our guidance.
 
 ## Your accessibility checklist
 
 Have confidence in the accessibility of your digital product by following these steps:
 
-<ol>
-  <li>Use GC Design System web components.</li>
-  <li>Follow the accessibility guidance on our component pages.</li>
-  <li>Test your digital product in your context to make sure it’s clear and works for people using assistive technology.</li>
-</ol>
+1. Use GC Design System web components.
+2. Follow the accessibility guidance on our component pages.
+3. Test your digital product in your context to make sure it’s clear and works for people using assistive technology.
 
 <gcds-card
   card-title="Testing tools"
