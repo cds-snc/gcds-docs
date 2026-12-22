@@ -1,4 +1,7 @@
 ---
+// Emitted as a standalone file (copied verbatim, hashed) rather than bundled.
+import gcdsAnalyticsUrl from '../scripts/gcds-analytics.js?url';
+
 interface Props {
   pageTitle: string;
   currentLocale?: string;
@@ -59,101 +62,29 @@ const isFrench = currentLocale?.startsWith('fr') ?? false;
   gtag('config', 'G-5TBZBZVVK8');
 </script>
 
-{/* Click tracking, ported from eleventy */}
-<script>
-  document.addEventListener('click', function (e) {
-    // Find the closest clickable element (button, a, gcds-button, gcds-link)
-    const el = e.target.closest('button, a, gcds-button, gcds-link');
-    if (!el) return;
-
-    // Only track left-clicks or keyboard activations
-    if (e.button !== 0) return;
-
-    // Get label and url
-    const label = el.textContent ? el.textContent.trim() : '';
-    const rawUrl =
-      el.getAttribute('href') ||
-      el.getAttribute('data-href') ||
-      window.location.href;
-
-    let safeUrl = window.location.pathname;
-    try {
-      const parsed = new URL(rawUrl, window.location.origin);
-      // Only allow http(s) URLs and strip query/hash to avoid leaking PII
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-        safeUrl = parsed.pathname;
+{/*
+  Click analytics (Adobe exit/download + GA click events) for GCDS shadow-DOM links.
+  The script is standalone and reusable on other sites: see src/scripts/gcds-analytics.js.
+  The other-language domain (design-system.* <-> systeme-design.*) counts as internal, so
+  language-toggle clicks are not reported as exits.
+*/}
+<script is:inline>
+  (function () {
+    const EN = 'design-system';
+    const FR = 'systeme-design';
+    const labels = location.hostname.split('.');
+    const internalHosts = [];
+    for (let n = labels.length - 1; n >= 0; n--) {
+      if (labels[n] === EN || labels[n] === FR) {
+        labels[n] = labels[n] === EN ? FR : EN;
+        internalHosts.push(labels.join('.'));
+        break;
       }
-    } catch (err) {
-      // If URL parsing fails, keep the fallback safeUrl (current pathname)
     }
-
-    if (typeof window.gtag !== 'undefined') {
-      window.gtag('event', 'click', {
-        event_category: 'gcds_click',
-        event_label: label,
-        event_url: safeUrl,
-      });
-    }
-  });
-
-  // Adobe Analytics: outbound (event26) and download (event25) links.
-  // GCDS components render their <a> inside shadow DOM, which Adobe's own click
-  // rules can't see, and Adobe's click-based outbound rule needs jQuery (WET).
-  // Pushing "exit"/"download" to the Adobe data layer avoids both. Runs in the
-  // capture phase so it can mark the link exempt before Adobe's click rules run,
-  // which stops a second beacon for plain <a> links.
-  const AA_DOWNLOAD_EXT = /\.(csv|docx?|epub|json|pdf|pptx?|rtf|txt|xlsx?|xml|zip)$/i;
-  const AA_BLOCKED_PROTOCOLS = ['javascript:', 'mailto:', 'tel:', 'blob:', 'data:'];
-
-  function aaIsInternal(hostname: string): boolean {
-    const filters: string[] = (window as any)._satellite?.gcCustom?.internal_filters || [];
-    return hostname === window.location.hostname || filters.includes(hostname);
-  }
-
-  window.addEventListener(
-    'click',
-    function (e) {
-      if (e.button !== 0) return;
-
-      // composedPath() reaches into open shadow roots (gcds-link, gcds-button, …)
-      const a = e
-        .composedPath()
-        .find((n): n is HTMLAnchorElement => n instanceof HTMLAnchorElement && !!n.href);
-      if (!a || AA_BLOCKED_PROTOCOLS.includes(a.protocol)) return;
-
-      let url: URL;
-      try {
-        url = new URL(a.href);
-      } catch (err) {
-        return;
-      }
-
-      const isDownload = a.hasAttribute('download') || AA_DOWNLOAD_EXT.test(url.pathname);
-      if (!isDownload && aaIsInternal(url.hostname)) return;
-
-      // Link text: the anchor itself, or the GCDS host element when the text is slotted
-      const host = (a.getRootNode() as ShadowRoot).host as HTMLElement | undefined;
-      const label = (
-        a.textContent?.trim() ||
-        host?.textContent?.trim() ||
-        a.getAttribute('aria-label') ||
-        ''
-      ).replace(/\s+/g, ' ');
-
-      // Stop Adobe's own click rules from also tracking this link
-      a.setAttribute('data-gc-analytics-exempt', '');
-
-      const w = window as any;
-      w.adobeDataLayer = w.adobeDataLayer || [];
-      w.adobeDataLayer.push({
-        event: isDownload ? 'download' : 'exit',
-        // Strip query/hash, same as the GA handler, to avoid leaking PII
-        userEvent: { label, link: url.origin + url.pathname },
-      });
-    },
-    true
-  );
+    window.gcdsAnalyticsConfig = { adapters: ['adobe', 'ga'], internalHosts };
+  })();
 </script>
+<script is:inline src={gcdsAnalyticsUrl}></script>
 
 <meta charset="utf-8" />
 <link rel="icon" href="/favicon.ico" />
