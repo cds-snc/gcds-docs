@@ -1,9 +1,14 @@
 ---
+// Emitted as a standalone file (copied verbatim, hashed) rather than bundled.
+import gcdsAnalyticsUrl from '../scripts/gcds-analytics.js?url';
+
 interface Props {
   pageTitle: string;
+  currentLocale?: string;
 }
 
-const { pageTitle } = Astro.props as Props;
+const { pageTitle, currentLocale } = Astro.props as Props;
+const isFrench = currentLocale?.startsWith('fr') ?? false;
 ---
 
 {/*
@@ -57,43 +62,29 @@ const { pageTitle } = Astro.props as Props;
   gtag('config', 'G-5TBZBZVVK8');
 </script>
 
-{/* Click tracking, ported from eleventy */}
-<script>
-  document.addEventListener('click', function (e) {
-    // Find the closest clickable element (button, a, gcds-button, gcds-link)
-    const el = e.target.closest('button, a, gcds-button, gcds-link');
-    if (!el) return;
-
-    // Only track left-clicks or keyboard activations
-    if (e.button !== 0) return;
-
-    // Get label and url
-    const label = el.textContent ? el.textContent.trim() : '';
-    const rawUrl =
-      el.getAttribute('href') ||
-      el.getAttribute('data-href') ||
-      window.location.href;
-
-    let safeUrl = window.location.pathname;
-    try {
-      const parsed = new URL(rawUrl, window.location.origin);
-      // Only allow http(s) URLs and strip query/hash to avoid leaking PII
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-        safeUrl = parsed.pathname;
+{/*
+  Click analytics (Adobe exit/download + GA click events) for GCDS shadow-DOM links.
+  The script is standalone and reusable on other sites: see src/scripts/gcds-analytics.js.
+  The other-language domain (design-system.* <-> systeme-design.*) counts as internal, so
+  language-toggle clicks are not reported as exits.
+*/}
+<script is:inline>
+  (function () {
+    const EN = 'design-system';
+    const FR = 'systeme-design';
+    const labels = location.hostname.split('.');
+    const internalHosts = [];
+    for (let n = labels.length - 1; n >= 0; n--) {
+      if (labels[n] === EN || labels[n] === FR) {
+        labels[n] = labels[n] === EN ? FR : EN;
+        internalHosts.push(labels.join('.'));
+        break;
       }
-    } catch (err) {
-      // If URL parsing fails, keep the fallback safeUrl (current pathname)
     }
-
-    if (typeof window.gtag !== 'undefined') {
-      window.gtag('event', 'click', {
-        event_category: 'gcds_click',
-        event_label: label,
-        event_url: safeUrl,
-      });
-    }
-  });
+    window.gcdsAnalyticsConfig = { adapters: ['adobe', 'ga'], internalHosts };
+  })();
 </script>
+<script is:inline src={gcdsAnalyticsUrl}></script>
 
 <meta charset="utf-8" />
 <link rel="icon" href="/favicon.ico" />
@@ -101,6 +92,13 @@ const { pageTitle } = Astro.props as Props;
 <meta name="generator" content={Astro.generator} />
 <title>{pageTitle} | GC Design System</title>
 <meta name="og:title" content={`${pageTitle} | GC Design System`} />
+
+<!-- Adobe Analytics metadata -->
+<meta name="dcterms.title" content={pageTitle} />
+<meta name="dcterms.language" content={isFrench ? 'fra' : 'eng'} />
+<meta name="dcterms.creator" content={isFrench ? 'Service numérique canadien' : 'Canadian Digital Service' } /> <!-- verify with AA with an email -->
+<meta name="dcterms.accessRights" content="2" /> <!-- 1=secured/login-required, 2=public, 3=intranet/extranet -->
+<meta name="gcaaterms.sitename" content="ESDC-EDSC_GCDS-SDGC" /> <!-- verify with AA with an email -->
 
 <!-- GC Design System CSS Shortcuts -->
 <link rel="stylesheet" href="/assets/gcds/gcds-css-shortcuts.min.css" />
