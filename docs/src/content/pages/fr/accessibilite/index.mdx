@@ -26,43 +26,98 @@ Système de design GC intègre l’accessibilité dès le départ pour répondre
 ### Interaction
 
 <gcds-table
-  columns='[{"field":"our_check","header":"Vérification","rowHeader":true},{"field":"outcome","header":"Résultat"},{"field":"wcag_guidelines","header":"Règles WCAG pertinentes"}]'
-
+  columns='[{"field":"our_check","header":"Vérification","rowHeader":true},{"field":"outcome","header":"Résultat"},{"field":"wcag_guidelines","header":"Règles WCAG pertinentes", "slotted": true}]'
   data='[{"our_check":"États ciblés","outcome":"Les éléments interactifs, comme les boutons, les liens et les champs de formulaire, ont des états ciblés clairs et visibles pour guider les personnes qui utilisent la navigation au clavier.","wcag_guidelines":"2.4 Navigable, 3.2 Prévisible, 1.4 Distinguable"},
-
 {"our_check":"Navigation au clavier","outcome":"Les personnes ne pouvant pas utiliser de souris peuvent naviguer dans le système à l’aide du clavier.","wcag_guidelines":"2.1 Accessible au clavier, 2.4 Navigable, 1.4 Distinguable, 3.2 Prévisible"},
-
 {"our_check":"Compatibilité avec les technologies d’assistance","outcome":"Les personnes peuvent naviguer dans le système à l’aide de diverses technologies d’assistance, comme les lecteurs d’écran, les loupes d’écran, les modes de navigation alternatifs et les plateformes de transcription de la parole.","wcag_guidelines":"4.1 Compatible, 1.1: Équivalents textuels, 1.3 Adaptable, 2.4 Navigable, 2.5 Modalités d’entrée, 3.1 Lisible, 3.3 Assistance à la saisie"},
-
 {"our_check":"Conception adaptative","outcome":"Les composants sont adaptatifs&nbsp;: ils offrent une expérience uniforme, peu importe l’appareil utilisé.","wcag_guidelines":"1.4 Distinguable, 1.3 Adaptable, 2.5 Modalités d’entrée"}]'
-></gcds-table>
+>
+  <ul slot="cell-0-wcag_guidelines">
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.2 Prévisible</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem">1.4 Distinguable</gcds-tag>
+  </ul>
+  <ul slot="cell-1-wcag_guidelines">
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.1 Accessible au clavier</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguable</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem">3.2 Prévisible</gcds-tag>
+  </ul>
+  <ul slot="cell-2-wcag_guidelines">
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Équivalents textuels</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Modalités d’entrée</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.1 Lisible</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem">3.3 Assistance à la saisie</gcds-tag>
+  </ul>
+  <ul slot="cell-3-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguable</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem">2.5 Modalités d’entrée</gcds-tag>
+  </ul>
+</gcds-table>
 
 ### Éléments visuels
 
 <gcds-table
-  columns='[{"field":"our_check","header":"Vérification","rowHeader":true},{"field":"outcome","header":"Résultat"},{"field":"wcag_guidelines","header":"Règles WCAG pertinentes"}]'
-
+  columns='[{"field":"our_check","header":"Vérification","rowHeader":true},{"field":"outcome","header":"Résultat"},{"field":"wcag_guidelines","header":"Règles WCAG pertinentes", "slotted": true}]'
   data='[{"our_check":"Contraste des couleurs","outcome":"Le texte et les éléments d’interface respectent ou dépassent les rapports de contraste requis afin de maintenir la lisibilité pour les personnes ayant une basse vision ou un daltonisme.","wcag_guidelines":"1.4 Distinguable"},
-
 {"our_check":"Indicateurs non basés sur la couleur","outcome":"En plus de la couleur, des repères visuels comme les formes, les icônes et le texte en caractères gras sont utilisés pour signaler l’information importante aux personnes daltoniennes.","wcag_guidelines":"1.4 Distinguable, 2.4 Navigable"},
-
 {"our_check":"Compatibilité avec les loupes d’écran","outcome":"Les personnes ayant une basse vision peuvent utiliser des loupes d’écran pour agrandir le contenu sans perdre de fonctionnalités.","wcag_guidelines":"1.4 Distinguable, 2.4 Navigable, 2.5 Modalités d’entrée"},
-
 {"our_check":"Compatibilité avec les navigateurs et les modules d’assistance","outcome":"Le balisage d’accessibilité, comme les rôles et les repères des applications Internet enrichies accessibles (ARIA), est préservé et fonctionne dans différents environnements.","wcag_guidelines":"4.1 Compatible"},
-
 {"our_check":"Texte de remplacement","outcome":"Les images et le contenu non textuel comprennent du texte de remplacement approprié pour fournir une description aux personnes qui utilisent un lecteur d’écran.","wcag_guidelines":"1.1 Équivalents textuels"},
-
 {"our_check":"Rôles et attributs ARIA","outcome":"Les rôles et les attributs des applications Internet enrichies accessibles (ARIA) sont utilisés afin que les éléments interactifs, comme les menus, les boutons et les formulaires, puissent être repérés et utilisés par les technologies d’assistance.","wcag_guidelines":"4.1 Compatible, 1.3 Adaptable, 2.4 Navigable, 2.5 Modalités d’entrée, 3.2 Prévisible"}]'
-></gcds-table>
+>
+  <ul slot="cell-0-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguable</gcds-tag>
+  </ul>
+  <ul slot="cell-1-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+  </ul>
+  <ul slot="cell-2-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Modalités d’entrée</gcds-tag>
+  </ul>
+  <ul slot="cell-3-wcag_guidelines">
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+  </ul>
+  <ul slot="cell-4-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Équivalents textuels</gcds-tag>
+  </ul>
+  <ul slot="cell-5-wcag_guidelines">
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Modalités d’entrée</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem">3.2 Prévisible</gcds-tag>
+  </ul>
+</gcds-table>
 
 ### Clarté
 <gcds-table
-  columns='[{"field":"our_check","header":"Vérification","rowHeader":true},{"field":"outcome","header":"Résultat"},{"field":"wcag_guidelines","header":"Règles WCAG pertinentes"}]'
-
+  columns='[{"field":"our_check","header":"Vérification","rowHeader":true},{"field":"outcome","header":"Résultat"},{"field":"wcag_guidelines","header":"Règles WCAG pertinentes", "slotted": true}]'
   data='[{"our_check":"Champs de formulaire","outcome":"Les champs de formulaire respectent les lignes directrices&nbsp;: étiquettes accessibles, instructions claires et compatibilité avec les technologies d’assistance.","wcag_guidelines":"1.3 Adaptable, 1.4 Distinguable, 2.4 Navigable, 2.5 Modalités d’entrée, 3.2 Prévisible, 3.3 Assistance à la saisie, 4.1 Compatible"},
-
 {"our_check":"Messages d’erreur","outcome":"En cas d’erreur dans les formulaires ou les interactions, des lignes directrices claires et réalisables s’affichent pour expliquer comment corriger l’erreur en question.","wcag_guidelines":"3.3 Assistance à la saisie, 4.1 Compatible"}]'
-></gcds-table>
+>
+  <ul slot="cell-0-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Modalités d’entrée</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Équivalents textuels</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.2 Prévisible</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.3 Assistance à la saisie</gcds-tag>
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+  </ul>
+  <ul slot="cell-1-wcag_guidelines">
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.3 Assistance à la saisie</gcds-tag>
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+  </ul>
+</gcds-table>
 
 ## Nos tests d’accessibilité
 
@@ -76,8 +131,8 @@ Système de design GC intègre l’accessibilité dès le départ pour répondre
 ## Tests manuels
 
 <ul class="list-disc mb-300">
- <li> Nous menons des tests et des entrevues auprès de personnes ayant des besoins en matière d’accessibilité. </li>
- <li> Le Bureau de l’accessibilité des TI (BATI) réalise un audit d’accessibilité. </li>
+  <li> Nous menons des tests et des entrevues auprès de personnes ayant des besoins en matière d’accessibilité. </li>
+  <li> Le Bureau de l’accessibilité des TI (BATI) réalise un audit d’accessibilité. </li>
 </ul>
 
 ## Recherche et pratiques exemplaires
@@ -107,4 +162,6 @@ Assurez-vous de l’accessibilité de votre produit numérique en suivant ces é
 
 Si vous avez des questions ou des commentaires, ou si vous rencontrez des obstacles à l’accessibilité lors de l’utilisation de Système de design GC, ‌contactez-nous.
 
-<gcds-button type="link" button-role="secondary" href={links.fr.contact}>Contactez-nous</gcds-button> <gcds-button type="link" button-role="secondary" href={links.fr.githubCompsIssues}>Signaler un problème sur GitHub</gcds-button>
+<gcds-button type="link" button-role="secondary" href={links.fr.contact}>Contactez-nous</gcds-button>
+
+<gcds-button type="link" button-role="secondary" href={links.fr.githubCompsIssues}>Signaler un problème sur GitHub</gcds-button>

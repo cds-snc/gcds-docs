@@ -26,44 +26,99 @@ The entire GC Design System builds in accessibility from the start to meet acces
 ### Interaction
 
 <gcds-table
-  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines"}]'
-
+  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines", "slotted": true}]'
   data='[{"our_check":"Focus states","outcome":"Interactive elements, like buttons, links, and form fields, have clear and visible focus states to guide people who use keyboard navigation.","wcag_guidelines":"2.4 Navigable, 3.2 Predictable, 1.4 Distinguishable"},
-
 {"our_check":"Keyboard navigation","outcome":"Keyboards can be used to navigate the system by people who cannot use a mouse.","wcag_guidelines":"2.1 Keyboard accessible, 2.4 Navigable, 1.4 Distinguishable, 3.2 Predictable"},
-
 {"our_check":"Assistive technology compatibility","outcome":"People can navigate the system using different assistive technology, like screen readers, screen magnification, alternative navigation, and speech to text platforms.","wcag_guidelines":"4.1 Compatible, 1.1: Text alternatives, 1.3 Adaptable, 2.4 Navigable, 2.5 Input modalities, 3.1 Readable, 3.3 Input assistance"},
-
 {"our_check":"Responsive design","outcome":"The components are responsive so people have consistent experiences regardless of the device they use.","wcag_guidelines":"1.4 Distinguishable, 1.3 Adaptable, 2.5 Input modalities"}]'
-></gcds-table>
+>
+  <ul slot="cell-0-wcag_guidelines">
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.2 Predictable</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem">1.4 Distinguishable</gcds-tag>
+  </ul>
+  <ul slot="cell-1-wcag_guidelines">
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.1 Keyboard accessible</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguishable</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem">3.2 Predictable</gcds-tag>
+  </ul>
+  <ul slot="cell-2-wcag_guidelines">
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Text alternatives</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Input modalities</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.1 Readable</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem">3.3 Input assistance</gcds-tag>
+  </ul>
+  <ul slot="cell-3-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguishable</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem">2.5 Input modalities</gcds-tag>
+  </ul>
+</gcds-table>
 
 ### Visuals
 
 <gcds-table
-  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines"}]'
-
+  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines", "slotted": true}]'
   data='[{"our_check":"Colour contrast","outcome":"Text and interface elements meet or exceed the required colour contrast ratios to maintain readability for people with low vision or colour blindness.","wcag_guidelines":"1.4 Distinguishable"},
-
 {"our_check":"Non-colour indicators","outcome":"In addition to colour, visual cues like shapes, icons, or bold text, are used to indicate important information for people with colour blindness.","wcag_guidelines":"1.4 Distinguishable, 2.4 Navigable"},
-
 {"our_check":"Screen magnifier compatibility","outcome":"Screen magnifiers can be used by people with low vision to zoom in on content without losing functionality.","wcag_guidelines":"1.4 Distinguishable, 2.4 Navigable, 2.5 Input modalities"},
-
 {"our_check":"Browser and assistive plugins compatibility","outcome":"Accessibility formatting like Accessible Rich Internet Applications (ARIA) roles and landmarks is preserved and works in different environments.","wcag_guidelines":"4.1 Compatible"},
-
 {"our_check":"Alt text","outcome":"Images and non-text content include appropriate alt text to provide a description for people relying on screen readers.","wcag_guidelines":"1.1 Text alternatives"},
-
 {"our_check":"ARIA roles and attributes","outcome":"Accessible Rich Internet Applications (ARIA) roles and attributes are used so interactive elements, like menus, buttons, and forms, can be identified and operated by assistive technologies.","wcag_guidelines":"4.1 Compatible, 1.3 Adaptable, 2.4 Navigable, 2.5 Input modalities, 3.2 Predictable"}]'
-></gcds-table>
+>
+  <ul slot="cell-0-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguishable</gcds-tag>
+  </ul>
+  <ul slot="cell-1-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguishable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+  </ul>
+  <ul slot="cell-2-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguishable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Input modalities</gcds-tag>
+  </ul>
+  <ul slot="cell-3-wcag_guidelines">
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+  </ul>
+  <ul slot="cell-4-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Text alternatives</gcds-tag>
+  </ul>
+  <ul slot="cell-5-wcag_guidelines">
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Input modalities</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem">3.2 Predictable</gcds-tag>
+  </ul>
+</gcds-table>
 
 ### Clarity
 
 <gcds-table
-  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines"}]'
-
+  columns='[{"field":"our_check","header":"Check","rowHeader":true},{"field":"outcome","header":"Outcome"},{"field":"wcag_guidelines","header":"Relevant WCAG guidelines", "slotted": true}]'
   data='[{"our_check":"Form fields","outcome":"Form fields follow guidance to have accessible labels, clear instructions, and are compatible with assistive technologies.","wcag_guidelines":"1.3 Adaptable, 1.4 Distinguishable, 2.4 Navigable, 2.5 Input modalities, 3.2 Predictable, 3.3 Input assistance, 4.1 Compatible"},
-
 {"our_check":"Error messages","outcome":"Clear and actionable guidance appears when there are errors in forms or interactions so people know how to fix the error.","wcag_guidelines":"3.3 Input assistance, 4.1 Compatible"}]'
-></gcds-table>
+>
+  <ul slot="cell-0-wcag_guidelines">
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguishable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
+    <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Input modalities</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Text alternatives</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.2 Predictable</gcds-tag>
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.3 Input assistance</gcds-tag>
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+  </ul>
+  <ul slot="cell-1-wcag_guidelines">
+    <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.3 Input assistance</gcds-tag>
+    <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
+  </ul>
+</gcds-table>
 
 
 ## How we test for accessibility
@@ -79,8 +134,8 @@ The entire GC Design System builds in accessibility from the start to meet acces
 ### Manual testing 
 
 <ul class="list-disc mb-300">
- <li> Conduct testing and interviews with people who have accessibility needs. </li>
- <li> Receive accessibility audit by the IT Accessibility Office (ITAO). </li>
+  <li> Conduct testing and interviews with people who have accessibility needs. </li>
+  <li> Receive accessibility audit by the IT Accessibility Office (ITAO). </li>
 </ul>
 
 ### Research and best practices
@@ -111,4 +166,6 @@ Have confidence in the accessibility of your digital product by following these 
 
 If you have questions, feedback, or encounter accessibility barriers while using the GC Design System, get in touch.
 
-<gcds-button button-role="secondary type="link" href={links.en.contact}>Contact us</gcds-button> <gcds-button button-role="secondary type="link" href={links.en.githubCompsIssues}>Report an issue</gcds-button>
+<gcds-button button-role="secondary" type="link" href={links.en.contact}>Contact us</gcds-button>
+
+<gcds-button button-role="secondary" type="link" href={links.en.githubCompsIssues}>Report an issue</gcds-button>
