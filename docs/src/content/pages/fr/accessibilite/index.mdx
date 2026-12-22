@@ -13,11 +13,9 @@ import { links } from '~i18n/links';
 Les composants de Système de design GC respectent ou dépassent les Règles pour l’accessibilité des contenus Web (WCAG) 2.1, niveau AA, ce qui les rend totalement conforme aux <gcds-link external href={links.fr.tbsStandardsOnWebA11y}> normes d’accessibilité du gouvernement du Canada </gcds-link>.
 
 ## Sur cette page
-<ul class="list-disc mb-300">
-  <li> Notre liste de vérification </li>
-  <li> Nos tests d’accessibilité </li>
-  <li> Votre liste de vérification </li>
-</ul>
+- [Notre liste de vérification de l’accessibilité](#notre-liste-de-verification-de-laccessibilite)
+- [Nos tests d’accessibilité](#nos-tests-daccessibilité)
+- [Votre liste de vérification de l’accessibilité](#votre-liste-de-verification-de-laccessibilite)
 
 ## Notre liste de vérification de l’accessibilité
 
@@ -29,7 +27,7 @@ Système de design GC intègre l’accessibilité dès le départ pour répondre
   columns='[{"field":"our_check","header":"Vérification","rowHeader":true},{"field":"outcome","header":"Résultat"},{"field":"wcag_guidelines","header":"Règles WCAG pertinentes", "slotted": true}]'
   data='[{"our_check":"États ciblés","outcome":"Les éléments interactifs, comme les boutons, les liens et les champs de formulaire, ont des états ciblés clairs et visibles pour guider les personnes qui utilisent la navigation au clavier.","wcag_guidelines":"2.4 Navigable, 3.2 Prévisible, 1.4 Distinguable"},
 {"our_check":"Navigation au clavier","outcome":"Les personnes ne pouvant pas utiliser de souris peuvent naviguer dans le système à l’aide du clavier.","wcag_guidelines":"2.1 Accessible au clavier, 2.4 Navigable, 1.4 Distinguable, 3.2 Prévisible"},
-{"our_check":"Compatibilité avec les technologies d’assistance","outcome":"Les personnes peuvent naviguer dans le système à l’aide de diverses technologies d’assistance, comme les lecteurs d’écran, les loupes d’écran, les modes de navigation alternatifs et les plateformes de transcription de la parole.","wcag_guidelines":"4.1 Compatible, 1.1: Équivalents textuels, 1.3 Adaptable, 2.4 Navigable, 2.5 Modalités d’entrée, 3.1 Lisible, 3.3 Assistance à la saisie"},
+{"our_check":"Compatibilité avec les technologies d’assistance","outcome":"Les personnes peuvent naviguer dans le système à l’aide de diverses technologies d’assistance, comme les lecteurs d’écran, les loupes d’écran, les modes de navigation alternatifs et les plateformes de transcription de la parole.","wcag_guidelines":"4.1 Compatible, 1.1 Équivalents textuels, 1.3 Adaptable, 2.4 Navigable, 2.5 Modalités d’entrée, 3.1 Lisible, 3.3 Assistance à la saisie"},
 {"our_check":"Conception adaptative","outcome":"Les composants sont adaptatifs&nbsp;: ils offrent une expérience uniforme, peu importe l’appareil utilisé.","wcag_guidelines":"1.4 Distinguable, 1.3 Adaptable, 2.5 Modalités d’entrée"}]'
 >
   <ul slot="cell-0-wcag_guidelines">
@@ -45,7 +43,7 @@ Système de design GC intègre l’accessibilité dès le départ pour répondre
   </ul>
   <ul slot="cell-2-wcag_guidelines">
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
-    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Équivalents textuels</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1 Équivalents textuels</gcds-tag>
     <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.3 Adaptable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Modalités d’entrée</gcds-tag>
@@ -86,7 +84,7 @@ Système de design GC intègre l’accessibilité dès le départ pour répondre
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
   </ul>
   <ul slot="cell-4-wcag_guidelines">
-    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Équivalents textuels</gcds-tag>
+    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1 Équivalents textuels</gcds-tag>
   </ul>
   <ul slot="cell-5-wcag_guidelines">
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
@@ -108,7 +106,6 @@ Système de design GC intègre l’accessibilité dès le départ pour répondre
     <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.4 Distinguable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.4 Navigable</gcds-tag>
     <gcds-tag size="small" color="blue" role="listitem" class="mb-50">2.5 Modalités d’entrée</gcds-tag>
-    <gcds-tag size="small" color="green" role="listitem" class="mb-50">1.1: Équivalents textuels</gcds-tag>
     <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.2 Prévisible</gcds-tag>
     <gcds-tag size="small" color="yellow" role="listitem" class="mb-50">3.3 Assistance à la saisie</gcds-tag>
     <gcds-tag size="small" color="purple" role="listitem" class="mb-50">4.1 Compatible</gcds-tag>
@@ -124,31 +121,23 @@ Système de design GC intègre l’accessibilité dès le départ pour répondre
 Système de design GC intègre l’accessibilité dès le départ pour répondre aux normes d’accessibilité. Cela comprend ce site Web, les unités de style et les composants.
 
 ## Tests automatisés
-<ul class="list-disc mb-300">
-  <li> Des outils automatisés examinent les unités de style, les composants et le site Web pour détecter des problèmes d’accessibilité. </li>
-</ul>
+- Les outils automatisés examinent les unités de style, les composants et le site Web pour détecter des problèmes d’accessibilité.
 
 ## Tests manuels
 
-<ul class="list-disc mb-300">
-  <li> Nous menons des tests et des entrevues auprès de personnes ayant des besoins en matière d’accessibilité. </li>
-  <li> Le Bureau de l’accessibilité des TI (BATI) réalise un audit d’accessibilité. </li>
-</ul>
+- Nous menons des tests et des entrevues auprès de personnes ayant des besoins en matière d’accessibilité.
+- Le Bureau de l’accessibilité des TI (BATI) réalise un audit d’accessibilité.
 
 ## Recherche et pratiques exemplaires
 
-<ul class="list-disc mb-300">
-  <li> Nous évaluons les nouvelles règles et les pratiques exemplaires en matière d’accessibilité, puis nous ajoutons les constats à nos recommandations. </li>
-</ul>
+- Nous évaluons les nouvelles règles et les pratiques exemplaires en matière d’accessibilité, puis nous ajoutons les constats à nos recommandations.
 
 ## Votre liste de vérification de l’accessibilité
 Assurez-vous de l’accessibilité de votre produit numérique en suivant ces étapes&nbsp;:
 
-<ol>
-  <li>Utilisez les composants Web de Système de design GC.</li>
-  <li>Suivez les recommandations d’accessibilité sur nos pages de composants.</li>
-  <li>Testez votre produit numérique dans votre contexte pour vous assurer qu’il est clair et qu’il fonctionne pour les personnes utilisant des technologies d’assistance.</li>
-</ol>
+1. Utilisez les composants Web de Système de design GC.
+2. Suivez les recommandations d’accessibilité sur nos pages de composants.
+3. Testez votre produit numérique dans votre contexte pour vous assurer qu’il est clair et qu’il fonctionne pour les personnes utilisant des technologies d’assistance.
 
 <gcds-card
   card-title="Outils de test"
