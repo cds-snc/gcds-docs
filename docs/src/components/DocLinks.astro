@@ -1,5 +1,12 @@
 ---
 const { figma, github } = Astro.props;
+
+import { defaultLocale } from '../i18n/config';
+import { getLocalizedRecord, resolveLocaleFromPathname } from '../utils/i18n';
+import { links } from '../i18n/links';
+
+const locale = resolveLocaleFromPathname(Astro.url.pathname);
+const localizedContent = getLocalizedRecord(links, locale, defaultLocale);
 ---
 
 <ul class="doc-links d-flex flex-wrap gap-300 mb-450">
@@ -13,7 +20,7 @@ const { figma, github } = Astro.props;
   {
     figma && (
       <li class="figma-link">
-        <gcds-link external href={figma}>Figma</gcds-link>
+        <gcds-link external href={localizedContent.figma}>Figma</gcds-link>
       </li>
     )
   }

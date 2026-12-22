@@ -182,5 +182,33 @@ export const demoDates = [
       endtime: '15:00',
       lang: 'fr',
       link: 'https://events.teams.microsoft.com/event/302b521a-3921-4bcb-bf5a-d29831883b0c@9ed55846-8a81-4246-acd8-b1a01abfc0d1',
+    },
+      {
+      date: '2027-02-09',
+      starttime: '14:00',
+      endtime: '15:00',
+      lang: 'en',
+      link: 'https://events.teams.microsoft.com/event/68a9cc61-f38e-4b33-aa1d-f7d947156157@9ed55846-8a81-4246-acd8-b1a01abfc0d1?',
+    },
+    {
+      date: '2027-02-18',
+      starttime: '14:00',
+      endtime: '15:00',
+      lang: 'fr',
+      link: 'https://events.teams.microsoft.com/event/9e749b8d-2e10-4d12-b052-9eebab6ca45e@9ed55846-8a81-4246-acd8-b1a01abfc0d1?',
+    },
+    {
+      date: '2027-04-13',
+      starttime: '14:00',
+      endtime: '15:00',
+      lang: 'en',
+      link: 'https://events.teams.microsoft.com/event/61b8aa20-984d-4f4d-a9c9-1836700526a9@9ed55846-8a81-4246-acd8-b1a01abfc0d1?',
+    },
+    {
+      date: '2027-04-22',
+      starttime: '14:00',
+      endtime: '15:00',
+      lang: 'fr',
+      link: 'https://events.teams.microsoft.com/event/e76d12fb-9cd1-46a8-a75d-97b5a10b3e12@9ed55846-8a81-4246-acd8-b1a01abfc0d1?',
     }
 ];
