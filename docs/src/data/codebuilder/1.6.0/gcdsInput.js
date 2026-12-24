@@ -139,11 +139,8 @@ export const gcdsInput = {
     },
     {
       "name": "step",
-      "control": "select",
-      "type": "\"any\" | number",
-      "options": [
-        "any"
-      ]
+      "control": "text",
+      "type": "number"
     },
     {
       "name": "suggestions",

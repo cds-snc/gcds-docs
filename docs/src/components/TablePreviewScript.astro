@@ -35,7 +35,6 @@ import { tableData as data } from "src/data/tablePreview";
       );
 
       componentPreviews.forEach(iframe => {
-        console.log('blue')
         iframe.addEventListener('load', () => {
           const iframeDoc =
             iframe.contentDocument || iframe.contentWindow.document;
