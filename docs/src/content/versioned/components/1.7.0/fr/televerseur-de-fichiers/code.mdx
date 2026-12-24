@@ -13,6 +13,7 @@ dateModified: '2026-06-10T08:30:09-07:00'
 ---
 
 import { CodePreview, ValidationErrorMessage, ValidProps, Hint, HideTheLabel, CodeBuilder } from '~components';
+import { links } from '~i18n/links';
 
 ## Sur cette page
 
@@ -43,6 +44,8 @@ Utilisez l’attribut `accept` pour définir les types de fichier que le télév
 <HideTheLabel />
 
 <ValidationErrorMessage component="le téléverseur de fichiers" />
+
+<gcds-link href={links.fr.accessibility}>En savoir plus sur l’accessibilité des composants de Système de design GC.</gcds-link>
 
 <h2 id="section-examples">Exemples</h2>
 
