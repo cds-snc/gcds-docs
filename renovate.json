@@ -6,11 +6,18 @@
   },
   "packageRules": [
     {
-      "matchPackageNames": [
-        "@gcds-core/*"
-      ],
+      "description": "Put all minor, patch and digest updates in one PR, except GCDS packages",
+      "matchPackageNames": ["*", "!@gcds-core/*"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest", "bump"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major"
+    },
+    {
+      "description": "Keep GCDS packages in their own PR, opened right away",
+      "matchPackageNames": ["@gcds-core/*"],
       "rangeStrategy": "bump",
       "groupName": "GCDS packages",
+      "groupSlug": "gcds-packages",
       "prPriority": 1,
       "automerge": false,
       "prCreation": "immediate",
