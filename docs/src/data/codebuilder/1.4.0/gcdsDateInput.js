@@ -4,18 +4,6 @@ export const gcdsDateInput = {
   "tag": "gcds-date-input",
   "attributes": [
     {
-      "name": "autocomplete",
-      "control": "select",
-      "type": "\"bday\" | \"cc-exp\" | \"off\" | \"on\"",
-      "options": [
-        "bday",
-        "cc-exp",
-        "off",
-        "on"
-      ],
-      "defaultValue": "off"
-    },
-    {
       "name": "autofocus",
       "control": "select",
       "type": "boolean",

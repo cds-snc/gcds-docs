@@ -64,13 +64,6 @@ export const gcdsCard = {
         "en": "The default slot is for adding description content to the card. It will overwrite the description attribute if it’s used.",
         "fr": "L'emplacement par défaut sert à ajouter du contenu descriptif à la carte. Il remplace l'attribut description s'il est utilisé."
       }
-    },
-    {
-      "name": "title",
-      "description": {
-        "en": "The title slot is for the card title if it needs rich text styling or an icon. It falls back to the card-title attribute, which is mirrored into the light DOM so the title text stays readable by DOM-text extraction tools.",
-        "fr": "L’emplacement title permet d’ajouter un titre à la carte lorsque celui-ci nécessite une mise en forme enrichie ou une icône. Si l'emplacement n’est pas utilisé, l’attribut card-title est utilisé à sa place. Le texte du titre est reproduit dans le DOM léger (Light DOM) afin de rester accessible aux outils d’extraction de texte du DOM."
-      }
     }
   ],
   "events": [
