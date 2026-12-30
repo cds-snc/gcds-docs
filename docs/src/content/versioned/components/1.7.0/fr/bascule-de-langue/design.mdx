@@ -15,6 +15,7 @@ dateModified: '2025-07-17T12:06:31-07:00'
 ---
 
 import { AnatomyImage, AnatomyList } from '~components';
+import { links } from '~i18n/links';
 import anatomy from './assets/gcds-lang-toggle-anatomy.svg';
 
 ## Structure de la bascule de langue
@@ -48,3 +49,5 @@ La bascule de langue est requise dans l'en-tête des pages Canada.ca et des site
 <gcds-details details-title="Éléments facultatifs sur une page Canada.ca" class="mb-300">
   <gcds-text margin-bottom="0">Au besoin, ajoutez des liens vers du contenu dans d'autres langues dans la zone de contenu de la page.</gcds-text>
 </gcds-details>
+
+<gcds-link href={links.fr.accessibility}>En savoir plus sur l’accessibilité des composants de Système de design GC.</gcds-link>
