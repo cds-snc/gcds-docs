@@ -11,8 +11,9 @@ We are using [Astro](https://docs.astro.build/en/getting-started/) to build our 
 ## Installation
 
 - Clone the repo `git clone https://github.com/cds-snc/gcds-docs`.
+- Navigate to the `docs/` folder
 - Run `npm install` to install all Node.js dependencies.
-- Run `npm run build` to initiate the Eleventy build process.
+- Run `npm run build` to initiate the Astro build process.
 - Run `npm run dev` to start a hot-reloading local web server.
 - The site will be accessible on http://localhost:4321.
 
@@ -41,8 +42,9 @@ Nous utilisons [Astro](https://docs.astro.build/en/getting-started/) pour constr
 ## Installation
 
 - Copiez le référentiel `git clone https://github.com/cds-snc/gcds-docs`.
+- Accédez au dossier `docs/`
 - Exécutez ensuite `npm install` pour installer toutes les dépendances Node.js.
-- Exécutez `npm run build` pour lancer le processus de développement Eleventy.
+- Exécutez `npm run build` pour lancer le processus de développement Astro.
 - Exécutez `npm run dev` pour démarrer un serveur Web avec rechargement à chaud.
 - Le site sera accessible sur http://localhost:4321.
 
