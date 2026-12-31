@@ -13,6 +13,7 @@ dateModified: '2026-05-20T08:02:46-07:00'
 ---
 
 import { CodePreview, CodeBuilder } from '~components';
+import cardImage from '~assets/img/common/components/preview-card.svg';
 import { links } from '~i18n/links';
 
 ## Sur cette page
@@ -127,7 +128,8 @@ L'attribut `description` définit le texte qui apparaît sur la carte.
 L'attribut `img-alt` définit le texte alternatif de l'image fournie. S'il n'est pas défini, l'image est considérée comme décorative.
 
 <CodePreview iframe>
-  <gcds-card card-title="Titre de la carte" href="#" img-alt="Le composant Carte montre un encadré contenant une image rectangulaire dans la moitié supérieure. Juste en dessous se trouve une barre bleue rectangulaire occupant les trois quarts de la largeur de l'encadré et représentant le titre de la carte. Encore en dessous, deux barres grises plus longues l'une au-dessus de l'autre représentent respectivement la zone consacrée au contexte et la zone consacrée aux métadonnées." img-src="/images/common/components/preview-card.svg"></gcds-card>
+  <gcds-card card-title="Titre de la carte" href="#" img-alt="Le composant Carte montre un encadré contenant une image rectangulaire dans la moitié supérieure. Juste en dessous se trouve une barre bleue rectangulaire occupant les trois quarts de la largeur de l'encadré et représentant le titre de la carte. Encore en dessous, deux barres grises plus longues l'une au-dessus de l'autre représentent respectivement la zone consacrée au contexte et la zone consacrée aux métadonnées." img-src={cardImage.src}></gcds-card>
+  <gcds-card slot="code" card-title="Titre de la carte" href="#" img-alt="Le composant Carte montre un encadré contenant une image rectangulaire dans la moitié supérieure. Juste en dessous se trouve une barre bleue rectangulaire occupant les trois quarts de la largeur de l'encadré et représentant le titre de la carte. Encore en dessous, deux barres grises plus longues l'une au-dessus de l'autre représentent respectivement la zone consacrée au contexte et la zone consacrée aux métadonnées." img-src="/images/common/components/preview-card.svg"></gcds-card>
 </CodePreview>
 
 #### `img-src`
@@ -135,7 +137,8 @@ L'attribut `img-alt` définit le texte alternatif de l'image fournie. S'il n'est
 L'attribut `img-src` définit l'URL ou le chemin d'accès de l'image à afficher.
 
 <CodePreview iframe>
-  <gcds-card card-title="Titre de la carte" href="#" img-alt="Le composant Carte montre un encadré contenant une image rectangulaire dans la moitié supérieure. Juste en dessous se trouve une barre bleue rectangulaire occupant les trois quarts de la largeur de l'encadré et représentant le titre de la carte. Encore en dessous, deux barres grises plus longues l'une au-dessus de l'autre représentent respectivement la zone consacrée au contexte et la zone consacrée aux métadonnées." img-src="/images/common/components/preview-card.svg"></gcds-card>
+  <gcds-card card-title="Titre de la carte" href="#" img-alt="Le composant Carte montre un encadré contenant une image rectangulaire dans la moitié supérieure. Juste en dessous se trouve une barre bleue rectangulaire occupant les trois quarts de la largeur de l'encadré et représentant le titre de la carte. Encore en dessous, deux barres grises plus longues l'une au-dessus de l'autre représentent respectivement la zone consacrée au contexte et la zone consacrée aux métadonnées." img-src={cardImage.src}></gcds-card>
+  <gcds-card slot="code" card-title="Titre de la carte" href="#" img-alt="Le composant Carte montre un encadré contenant une image rectangulaire dans la moitié supérieure. Juste en dessous se trouve une barre bleue rectangulaire occupant les trois quarts de la largeur de l'encadré et représentant le titre de la carte. Encore en dessous, deux barres grises plus longues l'une au-dessus de l'autre représentent respectivement la zone consacrée au contexte et la zone consacrée aux métadonnées." img-src="/images/common/components/preview-card.svg"></gcds-card>
 </CodePreview>
 
 #### `rel`

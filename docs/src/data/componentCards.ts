@@ -31,6 +31,7 @@ import previewSideNav from '~assets/img/common/components/preview-side-nav.svg';
 import previewSignature from '~assets/img/common/components/preview-signature.svg';
 import previewStepperEn from '~assets/img/en/components/preview/preview-stepper.svg';
 import previewTable from '~assets/img/common/components/preview-table.svg';
+import previewTag from '~assets/img/common/components/preview-tag.svg';
 import previewText from '~assets/img/common/components/preview-text.svg';
 import previewTextarea from '~assets/img/common/components/preview-textarea.svg';
 import previewTopicMenu from '~assets/img/common/components/preview-topic-menu.svg';
@@ -331,6 +332,15 @@ export const en: ComponentCard[] = [
     other: 'Other names: data table, data grid.',
   },
   {
+    title: 'Tag',
+    href: '/en/components/tag/',
+    badge: '',
+    thumb: previewTag,
+    alt: 'A tag represented by a purple rounded rectangle with a dot on the left side.',
+    desc: 'A tag is a small, read-only label that categorizes or identifies a piece of content.',
+    other: 'Other names: label (Canada.ca), pill.',
+  },
+  {
     title: 'Text',
     href: '/en/components/text/',
     badge: '',
@@ -513,6 +523,15 @@ export const fr: ComponentCard[] = [
     alt: "Trois bandes horizontales superposées l'une au-dessus de l'autre. La première est une bande grise avec trois petits cercles à gauche et représente la barre du navigateur. La deuxième est une bande bleu foncé avec une épaisse ligne pâle représentant la bannière de phase. La troisième est une bande blanche affichant le drapeau du Canada ainsi que deux épaisses lignes grises superposées représentant du texte.",
     desc: "L'en-tête portant l'image de marque du gouvernement du Canada.",
     other: 'Autres noms : en-tête global.',
+  },
+  {
+    title: 'Étiquette',
+    href: '/fr/composants/etiquette/',
+    badge: '',
+    thumb: previewTag,
+    alt: 'Une étiquette représentée par un rectangle arrondi violet avec un point sur le côté gauche.',
+    desc: 'Une étiquette est un petit libellé informatif qui catégorise ou identifie un élément de contenu.',
+    other: 'Autres noms : libellé (Canada.ca), pastille.',
   },
   {
     title: 'Grille',

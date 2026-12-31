@@ -2,9 +2,11 @@
 import Text from '../../components/Text.astro';
 import Ol from '../../components/markdown/ol.astro';
 import Ul from '../../components/markdown/ul.astro';
+import ComponentTabLayout from '../../layouts/ComponentTabLayout.astro';
 import type { ContentPageModule } from '../../types/content';
 import versionConfig from '../../routing/versioned/version-config.json';
-import { routes } from '../../i18n/config';
+import { routes, type Locale } from '../../i18n/config';
+import { getUnavailableComponent, getUnavailableComponentPaths } from '../../utils/componentAvailability';
 
 const CONTENT_PAGES_PATH = '../../content/pages';
 const VERSIONED_CONTENT_PATH = '../../content/versioned';
@@ -202,6 +204,11 @@ export function getStaticPaths() {
     }
   }
 
+  // Add pages for versions released before a component existed, to avoid a 404.
+  for (const { locale, slugParts } of getUnavailableComponentPaths()) {
+    pushPath(locale, slugParts);
+  }
+
   return staticPaths;
 }
 
@@ -233,6 +240,23 @@ const versionedModuleLoader = buildVersionedCandidateKeys(locale ?? 'en', fileBa
 const versionedPageModule = versionedModuleLoader ? await versionedModuleLoader() : undefined;
 const resolvedPageModule = pageModule ?? (versionedPageModule as ContentPageModule | undefined);
 const Content = resolvedPageModule?.default;
+const unavailable = Content
+  ? undefined
+  : getUnavailableComponent(slugPath, (locale ?? 'en') as Locale);
+
+// Use the name and description from the component's latest version.
+const latestPage = unavailable
+  ? ((await renderVersionedModules[
+      `${VERSIONED_CONTENT_PATH}/components/${unavailable.latestContentPath}/index.mdx`
+    ]?.()) as { frontmatter?: Record<string, unknown> } | undefined)
+  : undefined;
+const unavailableFrontmatter = unavailable && {
+  componentName: unavailable.name,
+  ...latestPage?.frontmatter,
+  pageTitle: `${unavailable.name} - ${unavailable.version}`,
+  version: unavailable.version,
+  dateModified: undefined,
+};
 
 // Global MDX component substitutions — applies to all .mdx pages automatically.
 // Markdown paragraphs render as <gcds-text> instead of plain <p>.
@@ -246,5 +270,9 @@ const mdxComponents = {
 {/* Pass mdxComponents to remap markdown elements globally across all .mdx pages.
     e.g. plain paragraphs render as <gcds-text> instead of <p>.
     Add more mappings to mdxComponents in the frontmatter to override other elements (h1, ul, li, etc.). */}
-{Content ? <Content components={mdxComponents} /> : <p>Page not found.</p>}
+{Content
+  ? <Content components={mdxComponents} />
+  : unavailable
+    ? <ComponentTabLayout frontmatter={unavailableFrontmatter} unavailable={unavailable} />
+    : <p>Page not found.</p>}
 

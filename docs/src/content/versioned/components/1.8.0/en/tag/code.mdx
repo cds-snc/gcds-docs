@@ -1,0 +1,122 @@
+---
+layout: '~layouts/ComponentTabLayout.astro'
+pageTitle: Tag - Code
+componentName: Tag
+tagName: '<gcds-tag>'
+alsoCalled: label (Canada.ca), pill
+description: A tag is a small, read-only label that categorizes or identifies a piece of content.
+figma: 'https://www.figma.com/community/file/1128687821123298228'
+github: 'https://github.com/cds-snc/gcds-components/tree/main/packages/web/src/components/gcds-tag'
+version: 1.8.0
+dateModified: '2026-12-30T08:41:56-07:00'
+---
+
+import { CodePreview, CodeBuilder } from '~components';
+import { links } from '~i18n/links';
+
+## On this page
+
+- [Coding and accessibility for tags](#coding-and-accessibility-for-tags)
+- [Examples](#section-examples)
+- [Code builder](#code-builder)
+
+## Coding and accessibility for tags
+
+### Write short, specific, and descriptive labels
+
+- Check that the tag’s label is concise and distinct from other tag labels.
+- Make the tag’s label as concise as possible. The label will truncate based on space available in the parent container.
+
+### Use `color` to support visual scanning
+
+- The tag colours are decorative and won’t be read by screen readers. Opt to add aria-labels if using the colours to convey meaning.
+- Check the tag’s visibility against the surface where you’re placing it.
+
+### Select the right `size`
+
+Set the `size` attribute to `small` when space is limited or less emphasis is needed.
+
+### Group related tags in a list
+
+Use HTML list elements (`<ul>` and `<li>`) to group related tags, such as a list of keywords, so people using screen readers can understand their relationship.
+
+<gcds-link href={links.en.accessibility}>Learn more about the accessibility of GC Design System components.</gcds-link>
+
+<h2 id="section-examples">Examples</h2>
+
+Explore the different ways you can configure the component. Each example shows a working implementation and ready-to-copy code.
+
+### In this section
+
+- [Optional attributes](#section-optional)
+- [Slots](#section-slot)
+
+<h3 id="section-optional">Optional attributes</h3>
+
+These attributes allow you to customize or extend the component’s behaviour and presentation.
+
+#### `color`
+
+Use `color` to set the tag colour. Choose from:
+
+- `gray` (default)
+- `blue`
+- `green`
+- `purple`
+- `red`
+- `yellow`
+
+<CodePreview stack iframe>
+  <gcds-tag color="gray">Gray tag</gcds-tag>
+  <gcds-tag color="blue">Blue tag</gcds-tag>
+  <gcds-tag color="green">Green tag</gcds-tag>
+  <gcds-tag color="purple">Purple tag</gcds-tag>
+  <gcds-tag color="red">Red tag</gcds-tag>
+  <gcds-tag color="yellow">Yellow tag</gcds-tag>
+</CodePreview>
+
+#### `size`
+
+Use `size` to set the tag size. Choose from:
+
+- `regular` (default)
+- `small`
+
+<CodePreview stack iframe>
+  <gcds-tag size="regular">Regular tag</gcds-tag>
+  <gcds-tag size="small">Small tag</gcds-tag>
+</CodePreview>
+
+#### `tooltip-position`
+
+Use `tooltip-position` to set the side of the tag where the tooltip appears. The tooltip shows the full label when the label is truncated. Choose from:
+
+- `top` (default)
+- `right`
+- `bottom`
+- `left`
+
+If there isn’t enough space on that side, the tooltip appears on another side.
+
+<CodePreview stack>
+  <gcds-tag tooltip-position="top">Top tooltip for a long tag label</gcds-tag>
+  <gcds-tag tooltip-position="right">Right tooltip for a long tag label</gcds-tag>
+  <gcds-tag tooltip-position="bottom">Bottom tooltip for a long tag label</gcds-tag>
+  <gcds-tag tooltip-position="left">Left tooltip for a long tag label</gcds-tag>
+</CodePreview>
+
+<h3 id="section-slot">Slots</h3>
+
+The default slot allows you to inject custom content into the component’s primary content area, and named slots, into specific areas.
+
+#### `default`
+
+Use the default slot to add the tag label text.
+
+<CodePreview iframe>
+  <gcds-tag>Tag label</gcds-tag>
+</CodePreview>
+
+<CodeBuilder version={frontmatter.version} tagName={frontmatter.tagName}>
+  <gcds-tag>Tag label</gcds-tag>
+</CodeBuilder>

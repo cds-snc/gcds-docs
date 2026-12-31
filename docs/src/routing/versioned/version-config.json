@@ -5,11 +5,16 @@
       "contentDir": "components",
       "manifest": "component-manifest.json",
       "versions": [
+        "1.5.0",
         "1.6.0",
         "1.7.0",
-        "1.5.0"
+        "1.8.0"
       ],
-      "itemVersionRules": {}
+      "itemVersionRules": {
+        "tag": {
+          "availableFrom": "1.8.0"
+        }
+      }
     }
   ]
 }

@@ -135,6 +135,10 @@ export const routes = {
         en: "table",
         fr: "tableau",
       },
+      tag: {
+        en: "tag",
+        fr: "etiquette",
+      },
       text: {
         en: "text",
         fr: "texte",
