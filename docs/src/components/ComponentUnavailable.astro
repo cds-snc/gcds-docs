@@ -1,0 +1,30 @@
+---
+// Notice shown when a component isn't in the selected version.
+import type { UnavailableComponent } from '../utils/componentAvailability';
+import { resolveLocaleFromPathname } from '../utils/i18n';
+
+type Props = UnavailableComponent;
+
+const { name, version, availableFrom, latestHref } = Astro.props as Props;
+const locale = resolveLocaleFromPathname(Astro.url.pathname);
+
+const text = {
+  en: {
+    title: `This component isn’t available in version ${version}`,
+    released: `${name} was released in version ${availableFrom}. Select version ${availableFrom} or later from the version menu.`,
+    link: `View the latest version of ${name.toLowerCase()}`,
+  },
+  fr: {
+    title: `Ce composant n’est pas disponible dans la version ${version}`,
+    released: `Le composant ${name.toLowerCase()} a été lancé dans la version ${availableFrom}. Sélectionnez la version ${availableFrom} ou une version ultérieure dans le menu des versions.`,
+    link: `Voir la dernière version du composant ${name.toLowerCase()}`,
+  },
+}[locale];
+---
+
+<gcds-notice class="d-block mt-600" notice-role="info" notice-title={text.title} notice-title-tag="h2">
+  <gcds-text>{text.released}</gcds-text>
+  <gcds-text margin-bottom="0">
+    <gcds-link href={latestHref}>{text.link}</gcds-link>
+  </gcds-text>
+</gcds-notice>

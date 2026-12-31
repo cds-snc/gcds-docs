@@ -1,0 +1,50 @@
+---
+layout: '~layouts/ComponentTabLayout.astro'
+pageTitle: Tag - Design
+componentName: Tag
+tagName: '<gcds-tag>'
+alsoCalled: label (Canada.ca), pill
+description: A tag is a small, read-only label that categorizes or identifies a piece of content.
+figma: 'https://www.figma.com/community/file/1128687821123298228'
+github: 'https://github.com/cds-snc/gcds-components/tree/main/packages/web/src/components/gcds-tag'
+version: 1.8.0
+dateModified: '2026-12-30T08:41:56-07:00'
+---
+
+import { AnatomyImage, AnatomyList } from '~components';
+import { links } from '~i18n/links';
+import anatomy from './assets/gcds-tag-anatomy.svg';
+
+## Tag anatomy
+
+<AnatomyList>
+  <li>The <strong>tag dot</strong> is a decorative element that gives the component the familiar look of a physical tag.</li>
+  <li>The <strong>label</strong> communicates the category represented by the tag.</li>
+  <li>The <strong>container</strong> is a pill-shaped wrapper that frames the tag dot and label.</li>
+</AnatomyList>
+
+<AnatomyImage
+  src={anatomy.src}
+  alt="A tag component anatomy includes 3 elements: the tag dot, the label, and the container."
+/>
+
+## Design and accessibility for tags
+
+### Write short, specific, and descriptive labels
+
+- Make the tag’s label as concise as possible. The label will truncate based on space available in the parent container.
+- Make the tag’s label distinct from other tag labels.
+- Use unique and specific text to prevent repetition for screen readers.
+- Use literal phrases. Avoid expressions that may be unfamiliar to non-fluent speakers.
+
+### Use colour to help with visual scanning
+
+- Use the colour attribute to visually differentiate tags. The colours are decorative and will not be read by screen readers.
+- When information is secondary, like metadata, use the default gray colour to avoid drawing attention away from primary information.
+
+### Select the right size and position
+
+- Use the small size when space is limited or less emphasis is needed.
+- Place tags in the position where it will help people the most. For example, you can place a tag above its associated content if it communicates important information.
+
+<gcds-link href={links.en.accessibility}>Learn more about the accessibility of GC Design System components.</gcds-link>

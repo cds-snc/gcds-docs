@@ -4,9 +4,11 @@
 // active tab from the URL, so tabs don't need to declare it.
 import BaseLayout from './BaseLayout.astro';
 import { ComponentPreview, DocLinks, HelpUs, TabNav, VersionSwitcher } from '../components';
+import ComponentUnavailable from '../components/ComponentUnavailable.astro';
 import { getPathParts, resolveLocaleFromPathname } from '../utils/i18n';
 
-const { frontmatter } = Astro.props;
+// `unavailable`: set if the component isn't in the selected version.
+const { frontmatter, unavailable } = Astro.props;
 const {
   pageTitle,
   componentName,
@@ -97,19 +99,27 @@ const escapedTag = (tagName ?? '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   {version && <VersionSwitcher package="component" value={version} />}
 
-  {(figma || github) && <DocLinks figma={figma} github={github} />}
-
   {
-    Preview && (
-      <ComponentPreview headingTag="h2" label={basePreviewLabel} class="my-600" iframe>
-        <Preview />
-      </ComponentPreview>
+    unavailable ? (
+      <ComponentUnavailable {...unavailable} />
+    ) : (
+      <>
+        {(figma || github) && <DocLinks figma={figma} github={github} />}
+
+        {
+          Preview && (
+            <ComponentPreview headingTag="h2" label={basePreviewLabel} class="my-600" iframe>
+              <Preview />
+            </ComponentPreview>
+          )
+        }
+
+        <TabNav />
+
+        <slot />
+
+        <HelpUs />
+      </>
     )
   }
-
-  <TabNav />
-
-  <slot />
-
-  <HelpUs />
 </BaseLayout>

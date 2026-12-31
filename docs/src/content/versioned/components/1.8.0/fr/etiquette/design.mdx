@@ -1,0 +1,50 @@
+---
+layout: '~layouts/ComponentTabLayout.astro'
+pageTitle: Étiquette - Design
+componentName: Étiquette
+tagName: '<gcds-tag>'
+alsoCalled: libellé (Canada.ca), pastille
+description: Une étiquette est un petit libellé informatif qui catégorise ou identifie un élément de contenu.
+figma: 'https://www.figma.com/community/file/1369337721343886324'
+github: 'https://github.com/cds-snc/gcds-components/tree/main/packages/web/src/components/gcds-tag'
+version: 1.8.0
+previewLabel: Aperçu du composant étiquette
+dateModified: '2026-12-30T08:41:56-07:00'
+---
+
+import { AnatomyImage, AnatomyList } from '~components';
+import { links } from '~i18n/links';
+import anatomy from './assets/gcds-tag-anatomy.svg';
+
+## Structure de l’étiquette
+
+<AnatomyList>
+  <li>Le <strong>point</strong> est un élément décoratif qui donne au composant l’apparence familière d’une étiquette physique.</li>
+  <li>Le <strong>libellé</strong> indique la catégorie associée à l’étiquette.</li>
+  <li>Le <strong>conteneur</strong> est une forme arrondie qui encadre le point et le libellé de l’étiquette.</li>
+</AnatomyList>
+
+<AnatomyImage
+  src={anatomy.src}
+  alt="La structure de l’étiquette comporte 3 éléments : un point, un libellé et un conteneur."
+/>
+
+## Design et accessibilité des étiquettes
+
+### Rédigez des libellés courts, précis et descriptifs
+
+- Rédigez un libellé aussi concis que possible pour l’étiquette. Le libellé sera tronqué en fonction de l’espace disponible dans le conteneur parent.
+- Utilisez des libellés uniques et précis pour éviter les répétitions pour les personnes qui utilisent un lecteur d’écran.
+- Utilisez des formulations littérales. Évitez les expressions qui pourraient être difficiles à comprendre pour les personnes qui ne maîtrisent pas bien la langue.
+
+### Utilisez la couleur pour faciliter le repérage visuel
+
+- Utilisez l’attribut de couleur pour distinguer visuellement les étiquettes. Les couleurs sont décoratives et ne sont pas annoncées par les lecteurs d’écran.
+- Pour les informations secondaires, comme les métadonnées, utilisez le gris par défaut afin de ne pas détourner l’attention des informations principales.
+
+### Choisissez la taille et l’emplacement appropriés
+
+- Utilisez la valeur `small` (petit) de l’attribut `size` lorsque l’espace est limité ou qu’une mise en évidence moins importante est souhaitée.
+- Placez les étiquettes là où elles seront les plus utiles. Par exemple, vous pouvez placer une étiquette au-dessus du contenu associé si elle communique une information importante.
+
+<gcds-link href={links.fr.accessibility}>En savoir plus sur l’accessibilité des composants de Système de design GC.</gcds-link>

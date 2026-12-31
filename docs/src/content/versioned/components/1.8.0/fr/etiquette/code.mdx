@@ -1,0 +1,123 @@
+---
+layout: '~layouts/ComponentTabLayout.astro'
+pageTitle: Étiquette - Code
+componentName: Étiquette
+tagName: '<gcds-tag>'
+alsoCalled: libellé (Canada.ca), pastille
+description: Une étiquette est un petit libellé informatif qui catégorise ou identifie un élément de contenu.
+figma: 'https://www.figma.com/community/file/1369337721343886324'
+github: 'https://github.com/cds-snc/gcds-components/tree/main/packages/web/src/components/gcds-tag'
+version: 1.8.0
+previewLabel: Aperçu du composant étiquette
+dateModified: '2026-12-30T08:41:56-07:00'
+---
+
+import { CodePreview, CodeBuilder } from '~components';
+import { links } from '~i18n/links';
+
+## Sur cette page
+
+- [Codage et accessibilité des étiquettes](#codage-et-accessibilite-des-etiquettes)
+- [Exemples](#section-examples)
+- [Générateur de code](#generateur-de-code)
+
+## Codage et accessibilité des étiquettes
+
+### Rédigez des libellés courts, précis et descriptifs
+
+- Assurez-vous que le libellé de chaque étiquette est concis et se distingue de celui des autres étiquettes.
+- Rédigez un libellé aussi concis que possible pour l’étiquette. Le libellé sera tronqué en fonction de l’espace disponible dans le conteneur parent.
+
+### Utilisez `color` pour faciliter le repérage visuel
+
+- Les couleurs des étiquettes sont décoratives et ne sont pas annoncées par les lecteurs d’écran. Pensez à ajouter des attributs aria-label si vous utilisez les couleurs pour transmettre une information.
+- Assurez-vous que l’étiquette est bien visible sur la surface où elle est placée.
+
+### Choisissez la bonne taille avec l’attribut `size`
+
+Utilisez la valeur `small` (petit) lorsque l’espace est limité ou qu’une mise en évidence moins importante est souhaitée.
+
+### Regroupez les étiquettes connexes dans une liste
+
+Utilisez les éléments de liste HTML (`<ul>` et `<li>`) pour regrouper les étiquettes connexes, comme une liste de mots-clés, afin que les personnes qui utilisent un lecteur d’écran puissent comprendre leur relation.
+
+<gcds-link href={links.fr.accessibility}>En savoir plus sur l’accessibilité des composants de Système de design GC.</gcds-link>
+
+<h2 id="section-examples">Exemples</h2>
+
+Explorez les différentes façons de configurer le composant. Chaque exemple présente une mise en œuvre fonctionnelle et du code prêt à copier.
+
+### Dans cette section
+
+- [Attributs facultatifs](#section-optional)
+- [Emplacements (slots)](#section-slot)
+
+<h3 id="section-optional">Attributs facultatifs</h3>
+
+Ces attributs vous permettent de personnaliser ou d’enrichir le comportement et la présentation du composant.
+
+#### `color`
+
+Utilisez `color` pour définir la couleur de l’étiquette. Choisissez l’une des valeurs suivantes :
+
+- `gray` (par défaut)
+- `blue`
+- `green`
+- `purple`
+- `red`
+- `yellow`
+
+<CodePreview stack iframe>
+  <gcds-tag color="gray">Étiquette grise</gcds-tag>
+  <gcds-tag color="blue">Étiquette bleue</gcds-tag>
+  <gcds-tag color="green">Étiquette verte</gcds-tag>
+  <gcds-tag color="purple">Étiquette violette</gcds-tag>
+  <gcds-tag color="red">Étiquette rouge</gcds-tag>
+  <gcds-tag color="yellow">Étiquette jaune</gcds-tag>
+</CodePreview>
+
+#### `size`
+
+Utilisez `size` pour définir la taille de l’étiquette. Choisissez l’une des valeurs suivantes :
+
+- `regular` (par défaut)
+- `small`
+
+<CodePreview stack iframe>
+  <gcds-tag size="regular">Étiquette régulière</gcds-tag>
+  <gcds-tag size="small">Petite étiquette</gcds-tag>
+</CodePreview>
+
+#### `tooltip-position`
+
+Utilisez `tooltip-position` pour définir le côté de l’étiquette où l’infobulle s’affiche. L’infobulle présente le libellé complet lorsque celui-ci est tronqué. Choisissez l’une des valeurs suivantes :
+
+- `top` (par défaut)
+- `right`
+- `bottom`
+- `left`
+
+S’il n’y a pas assez d’espace de ce côté, l’infobulle s’affiche d’un autre côté.
+
+<CodePreview stack>
+  <gcds-tag tooltip-position="top">Infobulle en haut d’un long libellé</gcds-tag>
+  <gcds-tag tooltip-position="right">Infobulle à droite d’un long libellé</gcds-tag>
+  <gcds-tag tooltip-position="bottom">Infobulle en bas d’un long libellé</gcds-tag>
+  <gcds-tag tooltip-position="left">Infobulle à gauche d’un long libellé</gcds-tag>
+</CodePreview>
+
+<h3 id="section-slot">Emplacements (slots)</h3>
+
+L’emplacement par défaut vous permet d’injecter du contenu personnalisé dans la zone de contenu principale du composant, et les emplacements nommés, dans des zones spécifiques.
+
+#### `default`
+
+Utilisez l’emplacement par défaut pour ajouter le libellé de l’étiquette.
+
+<CodePreview iframe>
+  <gcds-tag>Libellé</gcds-tag>
+</CodePreview>
+
+<CodeBuilder version={frontmatter.version} tagName={frontmatter.tagName}>
+  <gcds-tag>Libellé</gcds-tag>
+</CodeBuilder>

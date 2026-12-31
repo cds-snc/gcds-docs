@@ -12,6 +12,7 @@ dateModified: '2026-05-20T08:02:46-07:00'
 ---
 
 import { CodePreview, CodeBuilder } from '~components';
+import cardImage from '~assets/img/common/components/preview-card.svg';
 import { links } from '~i18n/links';
 
 ## On this page
@@ -124,7 +125,8 @@ The `description` attribute defines the body of text that appears on the card.
 The `img-alt` attribute defines the alt text for the image provided. If no img-alt is specified, the image will be decorative.
 
 <CodePreview iframe>
-  <gcds-card card-title="Card title link" href="#" img-alt="The card component shows a box containing a rectangular image in the top half. Immediately below is a blue rectangular bar running across three quarters of the box representing the card title. Two longer grey bars are stacked just below the blue bar, representing the card description and context area/metadata sections." img-src="/images/common/components/preview-card.svg"></gcds-card>
+  <gcds-card card-title="Card title link" href="#" img-alt="The card component shows a box containing a rectangular image in the top half. Immediately below is a blue rectangular bar running across three quarters of the box representing the card title. Two longer grey bars are stacked just below the blue bar, representing the card description and context area/metadata sections." img-src={cardImage.src}></gcds-card>
+  <gcds-card slot="code" card-title="Card title link" href="#" img-alt="The card component shows a box containing a rectangular image in the top half. Immediately below is a blue rectangular bar running across three quarters of the box representing the card title. Two longer grey bars are stacked just below the blue bar, representing the card description and context area/metadata sections." img-src="/images/common/components/preview-card.svg"></gcds-card>
 </CodePreview>
 
 #### `img-src`
@@ -132,7 +134,8 @@ The `img-alt` attribute defines the alt text for the image provided. If no img-a
 The `img-src` attribute specifies the URL or file path of the image to display.
 
 <CodePreview iframe>
-  <gcds-card card-title="Card title link" href="#" img-alt="The card component shows a box containing a rectangular image in the top half. Immediately below is a blue rectangular bar running across three quarters of the box representing the card title. Two longer grey bars are stacked just below the blue bar, representing the card description and context area/metadata sections." img-src="/images/common/components/preview-card.svg"></gcds-card>
+  <gcds-card card-title="Card title link" href="#" img-alt="The card component shows a box containing a rectangular image in the top half. Immediately below is a blue rectangular bar running across three quarters of the box representing the card title. Two longer grey bars are stacked just below the blue bar, representing the card description and context area/metadata sections." img-src={cardImage.src}></gcds-card>
+  <gcds-card slot="code" card-title="Card title link" href="#" img-alt="The card component shows a box containing a rectangular image in the top half. Immediately below is a blue rectangular bar running across three quarters of the box representing the card title. Two longer grey bars are stacked just below the blue bar, representing the card description and context area/metadata sections." img-src="/images/common/components/preview-card.svg"></gcds-card>
 </CodePreview>
 
 #### `rel`

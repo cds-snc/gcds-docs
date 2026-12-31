@@ -229,6 +229,13 @@
     {
       "type": "link",
       "versioned": true,
+      "label": {"en": "Tag", "fr": "Étiquette"},
+      "slug": {"en": "tag", "fr": "etiquette"},
+      "containsSubPages": true
+    },
+    {
+      "type": "link",
+      "versioned": true,
       "label": {"en": "Text", "fr": "Texte"},
       "slug": {"en": "text", "fr": "texte"},
       "containsSubPages": true
